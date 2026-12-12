@@ -1,169 +1,566 @@
-const NFL_MARKET_LABELS = {
-  RUSH_YDS: "Rush Yds",
-  REC_YDS: "Rec Yds",
-  RUSH_ATT: "Rush Att",
-  REC: "Receptions",
-  RUSH_REC_YDS: "Rush+Rec Yds",
-  PASS_YDS: "Passing Yds",
-  TD: "Touchdowns",
-  LONG_RUSH: "Longest Rush",
-  LONG_REC: "Longest Receptions",
-};
-
-const NFL_MARKET_ORDER = Object.keys(NFL_MARKET_LABELS);
-
-let activeSportTab = "NFL";
-let selectedNflMarket = "ALL";
-let nflSlateData = { games: [], players: [] };
-
-function switchSportTab(sport) {
-  activeSportTab = sport;
-
-  document.querySelectorAll(".sport-tab").forEach((btn) => {
-    const isMatch = btn.dataset.sport === sport;
-    btn.classList.toggle("active", isMatch);
-    btn.setAttribute("aria-selected", isMatch ? "true" : "false");
-  });
-
-  document.querySelectorAll("[data-sport-panel]").forEach((panel) => {
-    const show = panel.dataset.sportPanel === sport;
-    panel.classList.toggle("active", show);
-    panel.style.display = show ? "" : "none";
-  });
-
-  if (sport === "NFL") {
-    loadAndRenderNflSlate();
-  }
-}
-
-function onNflMarketChange(marketCode) {
-  selectedNflMarket = marketCode || "ALL";
-  renderNflBoard();
-}
-
-async function loadAndRenderNflSlate() {
-  const candidates = ["nfl_slate.json", "today_slate.json"];
-  for (const file of candidates) {
-    try {
-      const resp = await fetch(`${file}?t=${Date.now()}`, { cache: "no-store" });
-      if (!resp.ok) continue;
-      const json = await resp.json();
-      const sportTag = String(json.sport || "").toUpperCase();
-      if (file === "nfl_slate.json" || sportTag === "NFL") {
-        nflSlateData = json;
-        const rangeEl = document.getElementById("nfl-slate-range");
-        if (rangeEl && json.slate_date) {
-          rangeEl.textContent = `${json.slate_date} • 30-Min Halves • 33-Input Football Engine`;
-        }
-        break;
-      }
-    } catch (_) {
-      // Fall back to empty/default state if file isn't present yet
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFL Scout Terminal v4.0</title>
+  <style>
+    :root {
+      --bg: #080c14;
+      --panel: #0f1624;
+      --panel-2: #141e30;
+      --border: #1e2d45;
+      --border-bright: #2b3f61;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --good: #2563eb;
+      --neutral: #f97316;
+      --bad: #ef4444;
     }
-  }
-  renderNflBoard();
-}
 
-function getNflVerdictBadge(score) {
-  const s = Number(score ?? 0);
-  if (s >= 80) return { label: "LOCK", cls: "grade-lock" };
-  if (s >= 65) return { label: "LEAN", cls: "grade-lean" };
-  return { label: "PASS", cls: "grade-pass" };
-}
+    * { box-sizing: border-box; }
 
-function renderNflBoard() {
-  const container = document.getElementById("nfl-board-container");
-  if (!container) return;
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
 
-  const gradeFilter = document.getElementById("nfl-grade-filter")?.value || "ALL";
-  const gamesById = Object.fromEntries((nflSlateData.games || []).map((g) => [g.game_id, g]));
-  const rows = [];
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px;
+    }
 
-  for (const player of nflSlateData.players || []) {
-    const game = gamesById[player.game_id] || {};
-    const marketsObj = player.markets || {};
-    const codesToCheck = selectedNflMarket === "ALL" ? NFL_MARKET_ORDER : [selectedNflMarket];
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
 
-    for (const code of codesToCheck) {
-      const m = marketsObj[code];
-      if (!m) continue;
-      const score = Number(m.score_33 ?? 65);
-      const verdict = m.verdict_33 || getNflVerdictBadge(score).label;
-      if (gradeFilter !== "ALL" && verdict !== gradeFilter) continue;
+    .brand-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
 
-      rows.push({
-        playerName: player.name || "Player",
-        pos: player.pos || "FLEX",
-        team: player.team || "",
-        opp: player.opp || "",
-        matchup: game.matchup || `${player.team || ""} @ ${player.opp || ""}`,
-        dateLabel: player.date_label || game.date_label || player.date || "",
-        kickoff: game.kickoff_cst || "",
-        marketCode: code,
-        marketLabel: NFL_MARKET_LABELS[code] || code,
-        line: m.line ?? "—",
-        odds: m.odds || "-110",
-        book: m.best_over_book || m.best_book || "DK",
-        l5: m.l5 ?? "—",
-        l10: m.l10 ?? "—",
-        szn: m.szn ?? "—",
-        score,
-        verdict,
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .sport-switcher {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .sport-tab {
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border-bright);
+      background: var(--panel-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .sport-tab.active {
+      background: var(--good);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .sport-panel {
+      display: none;
+    }
+
+    .sport-panel.active {
+      display: block;
+    }
+
+    .terminal-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+    }
+
+    .subbar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .badge-nfl {
+      background: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .subbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    select {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border-bright);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .half-toggle {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .half-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-bright);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .half-btn.active {
+      background: var(--neutral);
+      border-color: #fb923c;
+      color: #fff;
+    }
+
+    .nfl-checklist-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .nfl-checklist-strip .pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    table.props-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.props-table th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      background: var(--panel-2);
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.props-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    table.props-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .p-name { font-weight: 700; color: var(--text); }
+    .p-pos { color: #93c5fd; font-size: 11px; font-weight: 700; }
+    .p-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .p-odds { color: var(--muted); font-size: 12px; }
+    .p-book {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+
+    .score-pill {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .grade-lock { background: rgba(37, 99, 235, 0.22); color: #60a5fa; }
+    .grade-lean { background: rgba(249, 115, 22, 0.22); color: #fb923c; }
+    .grade-pass { background: rgba(239, 68, 68, 0.22); color: #f87171; }
+
+    .empty-state {
+      background: var(--panel);
+      border: 1px dashed var(--border-bright);
+      border-radius: 12px;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1 class="brand-title">NFL Scout Terminal</h1>
+        <div class="brand-sub">v4.0 Football Slate • 9 Prop Markets • 30-Minute Halves • 33-Input Engine</div>
+      </div>
+
+      <div id="sport-switcher" class="sport-switcher" role="tablist" aria-label="Sport Switcher">
+        <button type="button" class="sport-tab" data-sport="NBA" onclick="switchSportTab('NBA')">NBA</button>
+        <button type="button" class="sport-tab" data-sport="NCAAB" onclick="switchSportTab('NCAAB')">NCAAB</button>
+        <button type="button" class="sport-tab active" data-sport="NFL" onclick="switchSportTab('NFL')">NFL</button>
+      </div>
+    </header>
+
+    <section id="nba-tab-panel" class="sport-panel" data-sport-panel="NBA" aria-label="NBA Scout Panel">
+      <div class="empty-state">NBA tab placeholder — connect your NBA slate feed or merge into your multi-sport terminal.</div>
+    </section>
+
+    <section id="ncaab-tab-panel" class="sport-panel" data-sport-panel="NCAAB" aria-label="NCAAB Scout Panel">
+      <div class="empty-state">NCAAB tab placeholder — connect your NCAAB slate feed or merge into your multi-sport terminal.</div>
+    </section>
+
+    <section id="nfl-tab-panel" class="sport-panel active" data-sport-panel="NFL" aria-label="NFL Scout Terminal">
+      <div class="terminal-subbar">
+        <div class="subbar-meta">
+          <span class="badge-nfl">NFL v4.0</span>
+          <span id="nfl-slate-range">30-Min Halves • 33-Input Football Engine</span>
+        </div>
+
+        <div class="subbar-controls">
+          <div id="nfl-half-toggle" class="half-toggle" role="group" aria-label="NFL Half Mode">
+            <button type="button" class="half-btn active" data-half="PREGAME" onclick="setNflHalfMode('PREGAME')">PREGAME</button>
+            <button type="button" class="half-btn" data-half="2H" onclick="setNflHalfMode('2H')">⚡ HALFTIME / 2H</button>
+          </div>
+
+          <label for="nfl-market-select">Market:</label>
+          <select id="nfl-market-select" onchange="onNflMarketChange(this.value)">
+            <option value="ALL">All 9 NFL Markets</option>
+            <option value="RUSH_YDS">Rush Yds</option>
+            <option value="REC_YDS">Rec Yds</option>
+            <option value="RUSH_ATT">Rush Att</option>
+            <option value="REC">Receptions</option>
+            <option value="RUSH_REC_YDS">Rush+Rec Yds</option>
+            <option value="PASS_YDS">Passing Yds</option>
+            <option value="TD">Touchdowns</option>
+            <option value="LONG_RUSH">Longest Rush</option>
+            <option value="LONG_REC">Longest Receptions</option>
+          </select>
+
+          <label for="nfl-grade-filter">Grade:</label>
+          <select id="nfl-grade-filter" onchange="renderNflBoard()">
+            <option value="ALL">All #33 Grades</option>
+            <option value="LOCK">LOCK (80–100)</option>
+            <option value="LEAN">LEAN (65–79)</option>
+            <option value="PASS">PASS (0–64)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="nfl-checklist-summary" class="nfl-checklist-strip">
+        <span class="pill">Step 0: 0A–0D Eligibility</span>
+        <span class="pill">S1: Trend &amp; Splits (#1–#3, #19–#20)</span>
+        <span class="pill">S2: Script &amp; Tempo (#4–#5, #22–#26)</span>
+        <span class="pill">S3: Snaps &amp; Workload (#6–#7)</span>
+        <span class="pill">S4: Volume &amp; Scheme (#8–#10, #16, #27, #30–#31)</span>
+        <span class="pill">S5: Matchup &amp; Trenches (#11–#15, #17, #21, #28–#29, #32)</span>
+        <span class="pill">S6: Vig &amp; #33 Score (#18, #33)</span>
+      </div>
+
+      <div id="nfl-board-container"></div>
+    </section>
+  </div>
+
+  <script>
+    const NFL_MARKET_LABELS = {
+      RUSH_YDS: "Rush Yds",
+      REC_YDS: "Rec Yds",
+      RUSH_ATT: "Rush Att",
+      REC: "Receptions",
+      RUSH_REC_YDS: "Rush+Rec Yds",
+      PASS_YDS: "Passing Yds",
+      TD: "Touchdowns",
+      LONG_RUSH: "Longest Rush",
+      LONG_REC: "Longest Receptions",
+    };
+
+    const NFL_MARKET_ORDER = Object.keys(NFL_MARKET_LABELS);
+
+    // Replace <YOUR_GITHUB_USER> and <YOUR_NFL_REPO> with your NFL repo details
+    const NFL_SLATE_URLS = [
+      "https://raw.githubusercontent.com/<Steve8550>/<NFL-Scout-Terminal>/main/today_slate.json",
+      "today_slate.json",
+    ];
+
+    let activeSportTab = "NFL";
+    let selectedNflMarket = "ALL";
+    let nflHalfMode = "PREGAME";
+    let nflSlateData = { games: [], players: [] };
+
+    function switchSportTab(sport) {
+      activeSportTab = sport;
+
+      document.querySelectorAll(".sport-tab").forEach((btn) => {
+        const isMatch = btn.dataset.sport === sport;
+        btn.classList.toggle("active", isMatch);
+        btn.setAttribute("aria-selected", isMatch ? "true" : "false");
       });
+
+      document.querySelectorAll("[data-sport-panel]").forEach((panel) => {
+        const show = panel.dataset.sportPanel === sport;
+        panel.classList.toggle("active", show);
+      });
+
+      if (sport === "NFL") {
+        loadAndRenderNflSlate();
+      }
     }
-  }
 
-  rows.sort((a, b) => b.score - a.score);
+    function setNflHalfMode(mode) {
+      nflHalfMode = mode === "2H" ? "2H" : "PREGAME";
+      document.querySelectorAll("#nfl-half-toggle .half-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.half === nflHalfMode);
+      });
+      renderNflBoard();
+    }
 
-  if (!rows.length) {
-    container.innerHTML = `
-      <div class="empty-state">
-        No NFL prop rows match the active filter yet. Run <code>generate_nfl_slate.py</code> or switch back to <strong>All 9 NFL Markets</strong>.
-      </div>`;
-    return;
-  }
+    function onNflMarketChange(marketCode) {
+      selectedNflMarket = marketCode || "ALL";
+      renderNflBoard();
+    }
 
-  container.innerHTML = `
-    <div class="table-wrap">
-      <table class="props-table nfl-table">
-        <thead>
-          <tr>
-            <th>Player</th>
-            <th>Matchup / Time</th>
-            <th>Market</th>
-            <th>Line / Book</th>
-            <th>L5 / L10 / Szn</th>
-            <th>#33 Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rows
-            .map((r) => {
-              const badge = getNflVerdictBadge(r.score);
-              return `
-                <tr>
-                  <td>
-                    <div class="p-name">${r.playerName} <span class="p-pos">(${r.pos})</span></div>
-                    <div class="p-sub">${r.team} vs ${r.opp}</div>
-                  </td>
-                  <td>
-                    <div>${r.matchup}</div>
-                    <div class="p-sub">${r.dateLabel}${r.kickoff ? ` • ${r.kickoff}` : ""}</div>
-                  </td>
-                  <td><strong>${r.marketLabel}</strong></td>
-                  <td>${r.line} <span class="p-odds">(${r.odds})</span> <span class="p-book">${r.book}</span></td>
-                  <td>${r.l5} / ${r.l10} / ${r.szn}</td>
-                  <td><span class="score-pill ${badge.cls}">${r.score} ${badge.label}</span></td>
-                </tr>`;
-            })
-            .join("")}
-        </tbody>
-      </table>
-    </div>`;
-}
+    function getNflRemaining2H(marketObj, half1H, gameObj) {
+      const lineVal = Number(marketObj.line ?? 0);
+      const htState = gameObj.halftime || {};
+      const away1H = Number(htState.away_1h ?? 0);
+      const home1H = Number(htState.home_1h ?? 0);
+      const blowout = Math.abs(away1H - home1H) >= 17;
 
-document.addEventListener("DOMContentLoaded", () => {
-  if (activeSportTab === "NFL") {
-    loadAndRenderNflSlate();
-  }
-});
+      const statKey = marketObj._code;
+      const actual1H = Number((half1H && half1H[statKey]) ?? 0);
+
+      if (statKey === "LONG_RUSH" || statKey === "LONG_REC") {
+        const cashed = actual1H > lineVal;
+        return {
+          detail: cashed
+            ? `Cashed in 1H (1H Long: ${actual1H})`
+            : `Need > ${lineVal} (1H Long: ${actual1H})`,
+          blowout,
+        };
+      }
+
+      const needed = Math.max(0, Number((lineVal - actual1H).toFixed(1)));
+      return {
+        detail: `Need ${needed} in 2H (1H: ${actual1H})`,
+        blowout,
+      };
+    }
+
+    async function loadAndRenderNflSlate() {
+      const rangeEl = document.getElementById("nfl-slate-range");
+      let loaded = false;
+
+      for (const baseUrl of NFL_SLATE_URLS) {
+        if (baseUrl.includes("<YOUR_GITHUB_USER>")) continue;
+        try {
+          const sep = baseUrl.includes("?") ? "&" : "?";
+          const resp = await fetch(`${baseUrl}${sep}t=${Date.now()}`, { cache: "no-store" });
+          if (!resp.ok) continue;
+          const json = await resp.json();
+          if (!json || (!Array.isArray(json.games) && !Array.isArray(json.players))) continue;
+
+          nflSlateData = json;
+          loaded = true;
+          if (rangeEl) {
+            const label = json.slate_date || "NFL Slate";
+            rangeEl.textContent = `${label} • 30-Min Halves • 33-Input Football Engine`;
+          }
+          break;
+        } catch (_) {
+          // Try next candidate source
+        }
+      }
+
+      if (!loaded && rangeEl) {
+        rangeEl.textContent = "Awaiting NFL today_slate.json • 30-Min Halves • 33-Input Football Engine";
+      }
+
+      renderNflBoard();
+    }
+
+    function getNflVerdictBadge(score) {
+      const s = Number(score ?? 0);
+      if (s >= 80) return { label: "LOCK", cls: "grade-lock" };
+      if (s >= 65) return { label: "LEAN", cls: "grade-lean" };
+      return { label: "PASS", cls: "grade-pass" };
+    }
+
+    function renderNflBoard() {
+      const container = document.getElementById("nfl-board-container");
+      if (!container) return;
+
+      const gradeFilter = document.getElementById("nfl-grade-filter")?.value || "ALL";
+      const gamesById = Object.fromEntries((nflSlateData.games || []).map((g) => [g.game_id, g]));
+      const rows = [];
+
+      for (const player of nflSlateData.players || []) {
+        const game = gamesById[player.game_id] || {};
+        const marketsObj = player.markets || {};
+        const codesToCheck = selectedNflMarket === "ALL" ? NFL_MARKET_ORDER : [selectedNflMarket];
+
+        for (const code of codesToCheck) {
+          const m = marketsObj[code];
+          if (!m) continue;
+          const score = Number(m.score_33 ?? 65);
+          const verdict = m.verdict_33 || getNflVerdictBadge(score).label;
+          if (gradeFilter !== "ALL" && verdict !== gradeFilter) continue;
+
+          const halfInfo =
+            nflHalfMode === "2H"
+              ? getNflRemaining2H({ ...m, _code: code }, player.halftime_1h, game)
+              : null;
+
+          rows.push({
+            playerName: player.name || "Player",
+            pos: player.pos || "FLEX",
+            team: player.team || "",
+            opp: player.opp || "",
+            matchup: game.matchup || `${player.team || ""} @ ${player.opp || ""}`,
+            dateLabel: player.date_label || game.date_label || player.date || "",
+            kickoff: game.kickoff_cst || "",
+            marketCode: code,
+            marketLabel: NFL_MARKET_LABELS[code] || code,
+            line: m.line ?? "—",
+            odds: m.odds || "-110",
+            book: m.best_over_book || m.best_book || "DK",
+            l5: m.l5 ?? "—",
+            l10: m.l10 ?? "—",
+            szn: m.szn ?? "—",
+            score,
+            verdict,
+            halfInfo,
+          });
+        }
+      }
+
+      rows.sort((a, b) => b.score - a.score);
+
+      if (!rows.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            No NFL prop rows match the active filter yet. Run the <strong>NFL Scout — Auto-Update Slate</strong> workflow or switch back to <strong>All 9 NFL Markets</strong>.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table class="props-table nfl-table">
+            <thead>
+              <tr>
+                <th>Player</th>
+                <th>Matchup / Time</th>
+                <th>Market</th>
+                <th>Line / Book</th>
+                <th>${nflHalfMode === "2H" ? "2H Need / Script" : "L5 / L10 / Szn"}</th>
+                <th>#33 Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows
+                .map((r) => {
+                  const badge = getNflVerdictBadge(r.score);
+                  const fifthCol =
+                    nflHalfMode === "2H" && r.halfInfo
+                      ? `<div>${r.halfInfo.detail}</div><div class="p-sub">${r.halfInfo.blowout ? "17+ Pt Lead Script" : "Standard Script"}</div>`
+                      : `${r.l5} / ${r.l10} / ${r.szn}`;
+                  return `
+                    <tr>
+                      <td>
+                        <div class="p-name">${r.playerName} <span class="p-pos">(${r.pos})</span></div>
+                        <div class="p-sub">${r.team} vs ${r.opp}</div>
+                      </td>
+                      <td>
+                        <div>${r.matchup}</div>
+                        <div class="p-sub">${r.dateLabel}${r.kickoff ? ` • ${r.kickoff}` : ""}</div>
+                      </td>
+                      <td><strong>${r.marketLabel}</strong></td>
+                      <td>${r.line} <span class="p-odds">(${r.odds})</span> <span class="p-book">${r.book}</span></td>
+                      <td>${fifthCol}</td>
+                      <td><span class="score-pill ${badge.cls}">${r.score} ${badge.label}</span></td>
+                    </tr>`;
+                })
+                .join("")}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      switchSportTab(activeSportTab);
+    });
+  </script>
+</body>
+</html>
