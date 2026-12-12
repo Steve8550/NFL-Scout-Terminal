@@ -1,0 +1,169 @@
+const NFL_MARKET_LABELS = {
+  RUSH_YDS: "Rush Yds",
+  REC_YDS: "Rec Yds",
+  RUSH_ATT: "Rush Att",
+  REC: "Receptions",
+  RUSH_REC_YDS: "Rush+Rec Yds",
+  PASS_YDS: "Passing Yds",
+  TD: "Touchdowns",
+  LONG_RUSH: "Longest Rush",
+  LONG_REC: "Longest Receptions",
+};
+
+const NFL_MARKET_ORDER = Object.keys(NFL_MARKET_LABELS);
+
+let activeSportTab = "NFL";
+let selectedNflMarket = "ALL";
+let nflSlateData = { games: [], players: [] };
+
+function switchSportTab(sport) {
+  activeSportTab = sport;
+
+  document.querySelectorAll(".sport-tab").forEach((btn) => {
+    const isMatch = btn.dataset.sport === sport;
+    btn.classList.toggle("active", isMatch);
+    btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+  });
+
+  document.querySelectorAll("[data-sport-panel]").forEach((panel) => {
+    const show = panel.dataset.sportPanel === sport;
+    panel.classList.toggle("active", show);
+    panel.style.display = show ? "" : "none";
+  });
+
+  if (sport === "NFL") {
+    loadAndRenderNflSlate();
+  }
+}
+
+function onNflMarketChange(marketCode) {
+  selectedNflMarket = marketCode || "ALL";
+  renderNflBoard();
+}
+
+async function loadAndRenderNflSlate() {
+  const candidates = ["nfl_slate.json", "today_slate.json"];
+  for (const file of candidates) {
+    try {
+      const resp = await fetch(`${file}?t=${Date.now()}`, { cache: "no-store" });
+      if (!resp.ok) continue;
+      const json = await resp.json();
+      const sportTag = String(json.sport || "").toUpperCase();
+      if (file === "nfl_slate.json" || sportTag === "NFL") {
+        nflSlateData = json;
+        const rangeEl = document.getElementById("nfl-slate-range");
+        if (rangeEl && json.slate_date) {
+          rangeEl.textContent = `${json.slate_date} • 30-Min Halves • 33-Input Football Engine`;
+        }
+        break;
+      }
+    } catch (_) {
+      // Fall back to empty/default state if file isn't present yet
+    }
+  }
+  renderNflBoard();
+}
+
+function getNflVerdictBadge(score) {
+  const s = Number(score ?? 0);
+  if (s >= 80) return { label: "LOCK", cls: "grade-lock" };
+  if (s >= 65) return { label: "LEAN", cls: "grade-lean" };
+  return { label: "PASS", cls: "grade-pass" };
+}
+
+function renderNflBoard() {
+  const container = document.getElementById("nfl-board-container");
+  if (!container) return;
+
+  const gradeFilter = document.getElementById("nfl-grade-filter")?.value || "ALL";
+  const gamesById = Object.fromEntries((nflSlateData.games || []).map((g) => [g.game_id, g]));
+  const rows = [];
+
+  for (const player of nflSlateData.players || []) {
+    const game = gamesById[player.game_id] || {};
+    const marketsObj = player.markets || {};
+    const codesToCheck = selectedNflMarket === "ALL" ? NFL_MARKET_ORDER : [selectedNflMarket];
+
+    for (const code of codesToCheck) {
+      const m = marketsObj[code];
+      if (!m) continue;
+      const score = Number(m.score_33 ?? 65);
+      const verdict = m.verdict_33 || getNflVerdictBadge(score).label;
+      if (gradeFilter !== "ALL" && verdict !== gradeFilter) continue;
+
+      rows.push({
+        playerName: player.name || "Player",
+        pos: player.pos || "FLEX",
+        team: player.team || "",
+        opp: player.opp || "",
+        matchup: game.matchup || `${player.team || ""} @ ${player.opp || ""}`,
+        dateLabel: player.date_label || game.date_label || player.date || "",
+        kickoff: game.kickoff_cst || "",
+        marketCode: code,
+        marketLabel: NFL_MARKET_LABELS[code] || code,
+        line: m.line ?? "—",
+        odds: m.odds || "-110",
+        book: m.best_over_book || m.best_book || "DK",
+        l5: m.l5 ?? "—",
+        l10: m.l10 ?? "—",
+        szn: m.szn ?? "—",
+        score,
+        verdict,
+      });
+    }
+  }
+
+  rows.sort((a, b) => b.score - a.score);
+
+  if (!rows.length) {
+    container.innerHTML = `
+      <div class="empty-state">
+        No NFL prop rows match the active filter yet. Run <code>generate_nfl_slate.py</code> or switch back to <strong>All 9 NFL Markets</strong>.
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="table-wrap">
+      <table class="props-table nfl-table">
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>Matchup / Time</th>
+            <th>Market</th>
+            <th>Line / Book</th>
+            <th>L5 / L10 / Szn</th>
+            <th>#33 Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows
+            .map((r) => {
+              const badge = getNflVerdictBadge(r.score);
+              return `
+                <tr>
+                  <td>
+                    <div class="p-name">${r.playerName} <span class="p-pos">(${r.pos})</span></div>
+                    <div class="p-sub">${r.team} vs ${r.opp}</div>
+                  </td>
+                  <td>
+                    <div>${r.matchup}</div>
+                    <div class="p-sub">${r.dateLabel}${r.kickoff ? ` • ${r.kickoff}` : ""}</div>
+                  </td>
+                  <td><strong>${r.marketLabel}</strong></td>
+                  <td>${r.line} <span class="p-odds">(${r.odds})</span> <span class="p-book">${r.book}</span></td>
+                  <td>${r.l5} / ${r.l10} / ${r.szn}</td>
+                  <td><span class="score-pill ${badge.cls}">${r.score} ${badge.label}</span></td>
+                </tr>`;
+            })
+            .join("")}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (activeSportTab === "NFL") {
+    loadAndRenderNflSlate();
+  }
+});
