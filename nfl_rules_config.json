@@ -1,0 +1,39 @@
+{
+  "version": "4.0",
+  "active_sport": "nfl",
+  "foul_limit": 0,
+  "half_minutes": 30.0,
+  "markets": [
+    "RUSH_YDS",
+    "REC_YDS",
+    "RUSH_ATT",
+    "REC",
+    "RUSH_REC_YDS",
+    "PASS_YDS",
+    "TD",
+    "LONG_RUSH",
+    "LONG_REC"
+  ],
+  "thresholds": {
+    "hook_push_zone_margin": 0.5,
+    "snap_share_good": 0.70,
+    "snap_share_neutral": 0.45,
+    "pace_plays_good_min": 65.0,
+    "pace_plays_bad_max": 58.0,
+    "blowout_spread_cutoff": 10.5
+  },
+  "confidence_score_weights": {
+    "market_hit_rate_and_cushion": 30,
+    "trend_ladder_and_role_splits": 20,
+    "snaps_script_and_context": 20,
+    "matchup_scheme_and_opportunity": 30,
+    "lock_cutoff": 80,
+    "lean_cutoff": 65
+  },
+  "halftime_2h_rules": {
+    "normal_projected_2h_half_share": 0.50,
+    "blowout_lead_cutoff": 17,
+    "blowout_rush_boost": 1.15,
+    "blowout_pass_penalty": 0.85
+  }
+}
