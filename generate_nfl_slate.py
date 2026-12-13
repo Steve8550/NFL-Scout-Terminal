@@ -196,6 +196,7 @@ def fetch_odds_api_nfl_props(
         ev_resp = requests.get(ODDS_API_NFL_EVENTS_URL, params={"apiKey": odds_key}, timeout=15)
         ev_resp.raise_for_status()
         events = ev_resp.json() or []
+        print(f"[INFO] Odds API NFL events returned: {len(events)} (allowed_dates={sorted(allowed_dates)[:3]}...)")
     except Exception as exc:
         print(f"[WARN] NFL Odds API events fetch failed: {exc}")
         return {}
@@ -235,6 +236,7 @@ def fetch_odds_api_nfl_props(
                 timeout=15,
             )
             if o_resp.status_code != 200:
+                print(f"[WARN] Odds API event {event_id} returned HTTP {o_resp.status_code}: {o_resp.text[:160]}")
                 continue
             payload = o_resp.json() or {}
         except Exception:
