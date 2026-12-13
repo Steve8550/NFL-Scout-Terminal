@@ -4,7 +4,7 @@ NFL Scout Terminal v4.0 — Slate & Prop Feed Generator
 - Pulls upcoming NFL scoreboard games from ESPN (America/Chicago)
 - Automatically skips/prunes completed ("Final" / state == "post") games & their props
 - Seeds the 9 NFL prop markets (RUSH_YDS, REC_YDS, RUSH_ATT, REC, RUSH_REC_YDS,
-  PASS_YDS, TD, LONG_RUSH, LONG_REC) and optionally syncs The Odds API NFL markets
+  PASS_YDS, TD, LONG_RUSH, LONG_REC) and syncs The Odds API NFL markets
 """
 
 import argparse
@@ -33,6 +33,7 @@ NFL_MARKETS = {
     "player_reception_yds": "REC_YDS",
     "player_rush_attempts": "RUSH_ATT",
     "player_receptions": "REC",
+    "player_rush_reception_yds": "RUSH_REC_YDS",
     "player_pass_yds": "PASS_YDS",
     "player_anytime_td": "TD",
     "player_longest_rush": "LONG_RUSH",
@@ -63,6 +64,15 @@ DEFAULT_MARKET_LINES = {
     "LONG_REC": 22.5,
 }
 
+SKILL_POSITIONS = {"QB", "RB", "FB", "WR", "TE"}
+EXCLUDED_POSITIONS = {
+    "OT", "T", "C", "G", "OG", "OL",
+    "DT", "NT", "DE", "DL",
+    "LB", "ILB", "OLB", "MLB",
+    "CB", "DB", "S", "FS", "SS",
+    "K", "PK", "P", "LS",
+}
+
 HTTP_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 }
@@ -71,6 +81,12 @@ HTTP_HEADERS = {
 def slug_abbr(val: str, fallback: str = "NFL") -> str:
     cleaned = re.sub(r"[^A-Za-z0-9]+", "", str(val or "")).upper()
     return cleaned[:4] if cleaned else fallback
+
+
+def normalize_name(name: str) -> str:
+    cleaned = re.sub(r"\b(jr\.?|sr\.?|ii|iii|iv|v)\b", "", str(name or "").lower())
+    cleaned = re.sub(r"[^a-z0-9]+", " ", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
 
 
 def is_game_final(comp: dict) -> bool:
@@ -164,7 +180,7 @@ def build_default_markets(seed_line: float = None) -> dict:
     return out
 
 
-def fetch_odds_api_nfl_props(odds_key: str, tz_name: str = "America/Chicago", max_events: int = 24) -> dict:
+def fetch_odds_api_nfl_props(odds_key: str, tz_name: str = "America/Chicago", max_events: int = 32) -> dict:
     """Returns {(normalized_player_name, iso_date): {market_code: {...}}}."""
     if not odds_key:
         return {}
@@ -174,7 +190,8 @@ def fetch_odds_api_nfl_props(odds_key: str, tz_name: str = "America/Chicago", ma
         ev_resp = requests.get(ODDS_API_NFL_EVENTS_URL, params={"apiKey": odds_key}, timeout=15)
         ev_resp.raise_for_status()
         events = ev_resp.json() or []
-    except Exception:
+    except Exception as exc:
+        print(f"[WARN] NFL Odds API events fetch failed: {exc}")
         return {}
 
     market_keys = ",".join(NFL_MARKETS.keys())
@@ -221,7 +238,7 @@ def fetch_odds_api_nfl_props(odds_key: str, tz_name: str = "America/Chicago", ma
                     p_name = (out.get("description") or "").strip()
                     if not p_name or side_lbl not in ("over", "under"):
                         continue
-                    norm_p = re.sub(r"\s+", " ", p_name.lower()).strip()
+                    norm_p = normalize_name(p_name)
                     entry = props_map.setdefault((norm_p, iso_date), {})
                     m_entry = entry.setdefault(code, {})
                     pt = out.get("point", DEFAULT_MARKET_LINES.get(code, 0.5))
@@ -242,7 +259,40 @@ def fetch_odds_api_nfl_props(odds_key: str, tz_name: str = "America/Chicago", ma
     return props_map
 
 
-def generate_nfl_slate(days: int = 7, tz_name: str = "America/Chicago", players_per_team: int = 4) -> dict:
+def select_skill_players(roster: list, norm_date: str, odds_lookup: dict, players_per_team: int, only_priced: bool) -> list:
+    pos_priority = {"RB": 0, "QB": 1, "WR": 2, "TE": 3, "FB": 4}
+    scored = []
+
+    for idx, ath in enumerate(roster):
+        pos = (((ath.get("position") or {}).get("abbreviation")) or "").upper().strip()
+        if pos in EXCLUDED_POSITIONS:
+            continue
+        p_name = ath.get("displayName") or ath.get("fullName") or ath.get("shortName")
+        if not p_name:
+            continue
+        has_book_props = bool(odds_lookup.get((normalize_name(p_name), norm_date)))
+        if only_priced and not has_book_props:
+            continue
+        if pos and pos not in SKILL_POSITIONS and not has_book_props:
+            continue
+
+        rank_tuple = (
+            0 if has_book_props else 1,
+            pos_priority.get(pos, 9),
+            idx,
+        )
+        scored.append((rank_tuple, ath))
+
+    scored.sort(key=lambda pair: pair[0])
+    return [ath for _, ath in scored[:players_per_team]]
+
+
+def generate_nfl_slate(
+    days: int = 7,
+    tz_name: str = "America/Chicago",
+    players_per_team: int = 4,
+    only_priced: bool = False,
+) -> dict:
     tz = ZoneInfo(tz_name)
     today_cst = datetime.now(tz).date()
     odds_key = os.getenv("ODDS_API_KEY", "").strip()
@@ -272,7 +322,6 @@ def generate_nfl_slate(days: int = 7, tz_name: str = "America/Chicago", players_
                 continue
             comp = competitions[0]
 
-            # Automatically purge completed ("Final") games and skip finished contests
             if is_game_final(comp):
                 continue
 
@@ -334,7 +383,15 @@ def generate_nfl_slate(days: int = 7, tz_name: str = "America/Chicago", players_
                 if not roster:
                     continue
 
-                for ath in roster[:players_per_team]:
+                selected = select_skill_players(
+                    roster=roster,
+                    norm_date=iso_date,
+                    odds_lookup=odds_lookup,
+                    players_per_team=players_per_team,
+                    only_priced=only_priced,
+                )
+
+                for ath in selected:
                     p_name = ath.get("displayName") or ath.get("fullName") or ath.get("shortName")
                     if not p_name:
                         continue
@@ -344,7 +401,7 @@ def generate_nfl_slate(days: int = 7, tz_name: str = "America/Chicago", players_
                     seen_players.add(p_id)
 
                     markets = build_default_markets()
-                    norm_p = re.sub(r"\s+", " ", p_name.lower()).strip()
+                    norm_p = normalize_name(p_name)
                     book_overrides = odds_lookup.get((norm_p, iso_date), {})
                     for code, vals in book_overrides.items():
                         if code in markets:
@@ -404,10 +461,16 @@ def main():
     parser.add_argument("--days", type=int, default=7)
     parser.add_argument("--tz", default="America/Chicago")
     parser.add_argument("--players-per-team", type=int, default=4)
+    parser.add_argument("--only-priced", action="store_true", help="Only include players with live Odds API props")
     parser.add_argument("--out", default="today_slate.json")
     args = parser.parse_args()
 
-    slate = generate_nfl_slate(days=args.days, tz_name=args.tz, players_per_team=args.players_per_team)
+    slate = generate_nfl_slate(
+        days=args.days,
+        tz_name=args.tz,
+        players_per_team=args.players_per_team,
+        only_priced=args.only_priced,
+    )
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(slate, f, indent=2)
     print(f"[SUCCESS] Saved {args.out} ({len(slate['games'])} NFL games, {len(slate['players'])} players).")
