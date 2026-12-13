@@ -64,6 +64,14 @@ DEFAULT_MARKET_LINES = {
     "LONG_REC": 22.5,
 }
 
+POSITION_DEFAULT_MARKETS = {
+    "QB": {"PASS_YDS", "RUSH_YDS", "RUSH_ATT", "TD"},
+    "RB": {"RUSH_YDS", "RUSH_ATT", "REC_YDS", "REC", "RUSH_REC_YDS", "TD", "LONG_RUSH"},
+    "FB": {"RUSH_YDS", "RUSH_ATT", "TD"},
+    "WR": {"REC_YDS", "REC", "TD", "LONG_REC"},
+    "TE": {"REC_YDS", "REC", "TD", "LONG_REC"},
+}
+
 SKILL_POSITIONS = {"QB", "RB", "FB", "WR", "TE"}
 EXCLUDED_POSITIONS = {
     "OT", "T", "C", "G", "OG", "OL",
@@ -151,9 +159,12 @@ def fetch_team_roster(team_id: str, cache: dict) -> list:
         return []
 
 
-def build_default_markets() -> dict:
+def build_default_markets(pos: str = "FLEX") -> dict:
+    allowed = POSITION_DEFAULT_MARKETS.get((pos or "FLEX").upper(), {"RUSH_YDS", "REC_YDS", "TD"})
     out = {}
     for code in ALL_NFL_MARKET_CODES:
+        if code not in allowed:
+            continue
         line_val = DEFAULT_MARKET_LINES[code]
         out[code] = {
             "line": line_val,
@@ -162,10 +173,10 @@ def build_default_markets() -> dict:
             "line_source": "MODEL_SEED",
             "best_over_line": line_val,
             "best_over_odds": "-110",
-            "best_over_book": "DK",
+            "best_over_book": "MODEL",
             "best_under_line": line_val,
             "best_under_odds": "-110",
-            "best_under_book": "DK",
+            "best_under_book": "MODEL",
             "l5": line_val,
             "l10": line_val,
             "l20": line_val,
@@ -311,7 +322,6 @@ def select_skill_players(
     chosen = [ath for _, _, ath in priced[:players_per_team]]
 
     if len(chosen) < players_per_team and not only_priced:
-        # Cap unpriced RBs to 2 per team so deep RB depth doesn't crowd out QB/WR/TE
         fallback_pool = []
         for pos_key, cap in [("QB", 1), ("RB", 2), ("WR", 2), ("TE", 1), ("FB", 1), ("OTHER", 1)]:
             for _, ath in unpriced_by_pos[pos_key][:cap]:
@@ -440,12 +450,36 @@ def generate_nfl_slate(
                         continue
                     seen_players.add(p_id)
 
-                    markets = build_default_markets()
+                    pos_abbr = ((ath.get("position") or {}).get("abbreviation")) or "FLEX"
+                    markets = build_default_markets(pos_abbr)
                     norm_p = normalize_name(p_name)
                     book_overrides = odds_lookup.get((norm_p, iso_date), {})
                     for code, vals in book_overrides.items():
-                        if code in markets:
-                            markets[code].update(vals)
+                        if code not in markets:
+                            base_line = vals.get("line", DEFAULT_MARKET_LINES.get(code, 0.5))
+                            markets[code] = {
+                                "line": base_line,
+                                "odds": vals.get("odds", "-110"),
+                                "side": "OVER",
+                                "line_source": "BOOK",
+                                "best_over_line": base_line,
+                                "best_over_odds": vals.get("odds", "-110"),
+                                "best_over_book": vals.get("best_over_book", "DK"),
+                                "best_under_line": base_line,
+                                "best_under_odds": vals.get("best_under_odds", "-110"),
+                                "best_under_book": vals.get("best_under_book", "DK"),
+                                "l5": base_line,
+                                "l10": base_line,
+                                "l20": base_line,
+                                "szn": base_line,
+                                "venue_avg": base_line,
+                                "wo_star": base_line,
+                                "l10_logs": [int(round(base_line))] * 10,
+                                "l10_labels": [f"G{i}" for i in range(1, 11)],
+                                "score_33": 65,
+                                "verdict_33": "LEAN",
+                            }
+                        markets[code].update(vals)
 
                     players_out.append({
                         "id": p_id,
@@ -457,7 +491,7 @@ def generate_nfl_slate(
                         "game_id": game_id,
                         "date": iso_date,
                         "date_label": date_label,
-                        "pos": ((ath.get("position") or {}).get("abbreviation")) or "FLEX",
+                        "pos": pos_abbr,
                         "venue": venue_lbl,
                         "step0_trigger": "0A/0B NFL Slate Pool",
                         "snap_share": 0.72,
