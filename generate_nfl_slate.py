@@ -36,8 +36,8 @@ NFL_MARKETS = {
     "player_rush_reception_yds": "RUSH_REC_YDS",
     "player_pass_yds": "PASS_YDS",
     "player_anytime_td": "TD",
-    "player_longest_rush": "LONG_RUSH",
-    "player_longest_reception": "LONG_REC",
+    "player_rush_longest": "LONG_RUSH",
+    "player_reception_longest": "LONG_REC",
 }
 
 ALL_NFL_MARKET_CODES = [
