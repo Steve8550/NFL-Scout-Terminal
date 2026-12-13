@@ -151,10 +151,10 @@ def fetch_team_roster(team_id: str, cache: dict) -> list:
         return []
 
 
-def build_default_markets(seed_line: float = None) -> dict:
+def build_default_markets() -> dict:
     out = {}
     for code in ALL_NFL_MARKET_CODES:
-        line_val = seed_line if (seed_line is not None and code == "REC_YDS") else DEFAULT_MARKET_LINES[code]
+        line_val = DEFAULT_MARKET_LINES[code]
         out[code] = {
             "line": line_val,
             "odds": "-110",
@@ -180,9 +180,15 @@ def build_default_markets(seed_line: float = None) -> dict:
     return out
 
 
-def fetch_odds_api_nfl_props(odds_key: str, tz_name: str = "America/Chicago", max_events: int = 32) -> dict:
+def fetch_odds_api_nfl_props(
+    odds_key: str,
+    allowed_dates: set,
+    tz_name: str = "America/Chicago",
+    max_events: int = 24,
+) -> dict:
     """Returns {(normalized_player_name, iso_date): {market_code: {...}}}."""
     if not odds_key:
+        print("[WARN] ODDS_API_KEY not set; NFL markets will use MODEL_SEED defaults.")
         return {}
     tz = ZoneInfo(tz_name)
     props_map = {}
@@ -194,18 +200,28 @@ def fetch_odds_api_nfl_props(odds_key: str, tz_name: str = "America/Chicago", ma
         print(f"[WARN] NFL Odds API events fetch failed: {exc}")
         return {}
 
-    market_keys = ",".join(NFL_MARKETS.keys())
-    for ev in events[:max_events]:
-        event_id = ev.get("id")
-        commence = ev.get("commence_time")
-        if not event_id or not commence:
-            continue
-        try:
-            dt_local = datetime.fromisoformat(commence.replace("Z", "+00:00")).astimezone(tz)
-            iso_date = dt_local.strftime("%Y-%m-%d")
-        except Exception:
-            continue
+    dated_events = []
+    other_events = []
+    for ev in events:
+        commence = ev.get("commence_time") or ""
+        ev_date = ""
+        if commence:
+            try:
+                ev_date = datetime.fromisoformat(commence.replace("Z", "+00:00")).astimezone(tz).strftime("%Y-%m-%d")
+            except Exception:
+                ev_date = ""
+        if ev_date in allowed_dates:
+            dated_events.append((ev_date, ev))
+        else:
+            other_events.append((ev_date, ev))
 
+    ordered_events = (dated_events + other_events)[:max_events]
+    market_keys = ",".join(NFL_MARKETS.keys())
+
+    for iso_date, ev in ordered_events:
+        event_id = ev.get("id")
+        if not event_id or not iso_date:
+            continue
         try:
             o_resp = requests.get(
                 ODDS_API_NFL_EVENT_ODDS_URL.format(event_id=event_id),
@@ -256,12 +272,20 @@ def fetch_odds_api_nfl_props(odds_key: str, tz_name: str = "America/Chicago", ma
                         m_entry["best_under_odds"] = odds_str
                         m_entry["best_under_book"] = b_label
 
+    print(f"[INFO] Loaded live NFL book props for {len(props_map)} player-date entries.")
     return props_map
 
 
-def select_skill_players(roster: list, norm_date: str, odds_lookup: dict, players_per_team: int, only_priced: bool) -> list:
-    pos_priority = {"RB": 0, "QB": 1, "WR": 2, "TE": 3, "FB": 4}
-    scored = []
+def select_skill_players(
+    roster: list,
+    norm_date: str,
+    odds_lookup: dict,
+    players_per_team: int,
+    only_priced: bool,
+) -> list:
+    pos_priority = {"QB": 0, "RB": 1, "WR": 2, "TE": 3, "FB": 4}
+    priced = []
+    unpriced_by_pos = {"QB": [], "RB": [], "WR": [], "TE": [], "FB": [], "OTHER": []}
 
     for idx, ath in enumerate(roster):
         pos = (((ath.get("position") or {}).get("abbreviation")) or "").upper().strip()
@@ -271,20 +295,33 @@ def select_skill_players(roster: list, norm_date: str, odds_lookup: dict, player
         if not p_name:
             continue
         has_book_props = bool(odds_lookup.get((normalize_name(p_name), norm_date)))
-        if only_priced and not has_book_props:
+        if has_book_props:
+            priced.append((pos_priority.get(pos, 9), idx, ath))
             continue
-        if pos and pos not in SKILL_POSITIONS and not has_book_props:
+        if only_priced:
             continue
+        if pos in unpriced_by_pos:
+            unpriced_by_pos[pos].append((idx, ath))
+        elif not pos:
+            unpriced_by_pos["OTHER"].append((idx, ath))
 
-        rank_tuple = (
-            0 if has_book_props else 1,
-            pos_priority.get(pos, 9),
-            idx,
-        )
-        scored.append((rank_tuple, ath))
+    priced.sort(key=lambda item: (item[0], item[1]))
+    chosen = [ath for _, _, ath in priced[:players_per_team]]
 
-    scored.sort(key=lambda pair: pair[0])
-    return [ath for _, ath in scored[:players_per_team]]
+    if len(chosen) < players_per_team and not only_priced:
+        # Cap unpriced RBs to 2 per team so deep RB depth doesn't crowd out QB/WR/TE
+        fallback_pool = []
+        for pos_key, cap in [("QB", 1), ("RB", 2), ("WR", 2), ("TE", 1), ("FB", 1), ("OTHER", 1)]:
+            for _, ath in unpriced_by_pos[pos_key][:cap]:
+                fallback_pool.append((pos_priority.get(pos_key, 9), ath))
+        fallback_pool.sort(key=lambda item: item[0])
+        for _, ath in fallback_pool:
+            if len(chosen) >= players_per_team:
+                break
+            if ath not in chosen:
+                chosen.append(ath)
+
+    return chosen
 
 
 def generate_nfl_slate(
@@ -295,8 +332,9 @@ def generate_nfl_slate(
 ) -> dict:
     tz = ZoneInfo(tz_name)
     today_cst = datetime.now(tz).date()
+    allowed_dates = {(today_cst + timedelta(days=offset)).strftime("%Y-%m-%d") for offset in range(days)}
     odds_key = os.getenv("ODDS_API_KEY", "").strip()
-    odds_lookup = fetch_odds_api_nfl_props(odds_key, tz_name=tz_name)
+    odds_lookup = fetch_odds_api_nfl_props(odds_key, allowed_dates=allowed_dates, tz_name=tz_name)
     roster_cache = {}
 
     games_out = []
