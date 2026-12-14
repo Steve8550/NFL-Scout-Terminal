@@ -17,6 +17,9 @@
       --good: #2563eb;
       --neutral: #f97316;
       --bad: #ef4444;
+      --live-bg: rgba(16, 185, 129, 0.14);
+      --live-border: rgba(16, 185, 129, 0.45);
+      --live-text: #6ee7b7;
     }
 
     * { box-sizing: border-box; }
@@ -84,13 +87,8 @@
       color: #fff;
     }
 
-    .sport-panel {
-      display: none;
-    }
-
-    .sport-panel.active {
-      display: block;
-    }
+    .sport-panel { display: none; }
+    .sport-panel.active { display: block; }
 
     .terminal-subbar {
       display: flex;
@@ -125,6 +123,25 @@
       letter-spacing: 0.4px;
     }
 
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--muted);
+      border: 1px solid var(--border-bright);
+    }
+
+    .live-pill.is-live {
+      background: var(--live-bg);
+      color: var(--live-text);
+      border-color: var(--live-border);
+    }
+
     .subbar-controls {
       display: flex;
       flex-wrap: wrap;
@@ -138,7 +155,7 @@
       font-weight: 600;
     }
 
-    select {
+    select, input.mini-input {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border-bright);
@@ -148,13 +165,18 @@
       font-weight: 600;
     }
 
+    input.mini-input {
+      width: 92px;
+      padding: 6px 9px;
+    }
+
     .half-toggle {
       display: inline-flex;
       gap: 6px;
       align-items: center;
     }
 
-    .half-btn {
+    .half-btn, .ghost-btn {
       padding: 7px 12px;
       border-radius: 8px;
       border: 1px solid var(--border-bright);
@@ -171,6 +193,10 @@
       color: #fff;
     }
 
+    .ghost-btn:hover {
+      border-color: var(--accent);
+    }
+
     .nfl-checklist-strip {
       display: flex;
       flex-wrap: wrap;
@@ -185,6 +211,93 @@
       background: var(--panel);
       border: 1px solid var(--border);
       color: var(--muted);
+    }
+
+    /* Clean 3-Zone NFL Live / 2H Tracker Card */
+    .live-tracker-card {
+      background: var(--panel);
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .tracker-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .tracker-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tracker-tag {
+      background: rgba(249, 115, 22, 0.2);
+      color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.45);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .tracker-summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stat-chip {
+      background: var(--panel-2);
+      border: 1px solid var(--border-bright);
+      padding: 4px 10px;
+      border-radius: 8px;
+      color: var(--text);
+    }
+
+    .stat-chip.accent {
+      border-color: rgba(59, 130, 246, 0.55);
+      color: #93c5fd;
+    }
+
+    .tracker-inputs-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .tracker-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tracker-script-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--panel-2);
+      border-radius: 8px;
+      padding: 8px 12px;
     }
 
     .table-wrap {
@@ -217,9 +330,7 @@
       vertical-align: middle;
     }
 
-    table.props-table tr:last-child td {
-      border-bottom: none;
-    }
+    table.props-table tr:last-child td { td-border-bottom: none; border-bottom: none; }
 
     .p-name { font-weight: 700; color: var(--text); }
     .p-pos { color: #93c5fd; font-size: 11px; font-weight: 700; }
@@ -287,6 +398,7 @@
         <div class="subbar-meta">
           <span class="badge-nfl">NFL v4.0</span>
           <span id="nfl-slate-range">30-Min Halves • 33-Input Football Engine</span>
+          <span id="nfl-live-badge" class="live-pill">LIVE SYNC: OFF</span>
         </div>
 
         <div class="subbar-controls">
@@ -329,6 +441,7 @@
         <span class="pill">S6: Vig &amp; #33 Score (#18, #33)</span>
       </div>
 
+      <div id="nfl-live-tracker-container"></div>
       <div id="nfl-board-container"></div>
     </section>
   </div>
@@ -353,10 +466,33 @@
       "today_slate.json",
     ];
 
+    const ESPN_NFL_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard";
+    const ESPN_NFL_SUMMARY_URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary";
+
     let activeSportTab = "NFL";
     let selectedNflMarket = "ALL";
     let nflHalfMode = "PREGAME";
     let nflSlateData = { games: [], players: [] };
+    let nflLivePollTimer = null;
+    let nflLastSyncLabel = "Not synced";
+
+    // Manual or live-polled overrides keyed by `${playerId}__${marketCode}`
+    const nflLiveOverrides = new Map();
+    const nflLiveScoreDiffByGame = new Map();
+
+    function normalizePlayerName(name) {
+      return String(name || "")
+        .toLowerCase()
+        .replace(/\b(jr\.?|sr\.?|ii|iii|iv|v)\b/g, "")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    }
+
+    function normalizeTeamAbbr(abbr) {
+      const clean = String(abbr || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+      const aliases = { WSH: "WAS", JAX: "JAC", ARZ: "ARI", BLT: "BAL", CLV: "CLE", HST: "HOU" };
+      return aliases[clean] || clean;
+    }
 
     function switchSportTab(sport) {
       activeSportTab = sport;
@@ -374,6 +510,9 @@
 
       if (sport === "NFL") {
         loadAndRenderNflSlate();
+        updateLivePollingState();
+      } else {
+        stopLivePolling();
       }
     }
 
@@ -382,39 +521,233 @@
       document.querySelectorAll("#nfl-half-toggle .half-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.half === nflHalfMode);
       });
+      updateLivePollingState();
       renderNflBoard();
     }
 
     function onNflMarketChange(marketCode) {
       selectedNflMarket = marketCode || "ALL";
       renderNflBoard();
+      if (nflHalfMode === "2H") {
+        syncLiveNflStatsNow();
+      }
     }
 
-    function getNflRemaining2H(marketObj, half1H, gameObj) {
+    function stopLivePolling() {
+      if (nflLivePollTimer) {
+        clearInterval(nflLivePollTimer);
+        nflLivePollTimer = null;
+      }
+      updateLiveBadge(false, "LIVE SYNC: OFF");
+    }
+
+    function updateLiveBadge(isLive, text) {
+      const badge = document.getElementById("nfl-live-badge");
+      if (!badge) return;
+      badge.classList.toggle("is-live", Boolean(isLive));
+      badge.textContent = text;
+    }
+
+    function updateLivePollingState() {
+      stopLivePolling();
+      if (activeSportTab !== "NFL" || nflHalfMode !== "2H") return;
+
+      syncLiveNflStatsNow();
+      nflLivePollTimer = setInterval(() => {
+        if (!document.hidden && activeSportTab === "NFL" && nflHalfMode === "2H") {
+          syncLiveNflStatsNow();
+        }
+      }, 12000);
+    }
+
+    function extractNflStatFromBoxscore(boxscorePlayers, playerName, marketCode) {
+      const targetNorm = normalizePlayerName(playerName);
+      if (!targetNorm || !Array.isArray(boxscorePlayers)) return null;
+
+      // Map desired marketCode to ESPN NFL boxscore category & stat label
+      const specByMarket = {
+        PASS_YDS: { cat: "passing", labels: ["YDS", "PASS YDS"] },
+        RUSH_YDS: { cat: "rushing", labels: ["YDS", "RUSH YDS"] },
+        RUSH_ATT: { cat: "rushing", labels: ["CAR", "ATT", "RUSH ATT"] },
+        REC_YDS: { cat: "receiving", labels: ["YDS", "REC YDS"] },
+        REC: { cat: "receiving", labels: ["REC"] },
+        LONG_RUSH: { cat: "rushing", labels: ["LONG", "LG"] },
+        LONG_REC: { cat: "receiving", labels: ["LONG", "LG"] },
+      };
+
+      const spec = specByMarket[marketCode];
+      if (!spec) return null;
+
+      for (const teamBlock of boxscorePlayers) {
+        for (const statGroup of teamBlock.statistics || []) {
+          const groupName = String(statGroup.name || statGroup.type || "").toLowerCase();
+          if (spec.cat && !groupName.includes(spec.cat)) continue;
+
+          const labels = (statGroup.labels || []).map((l) => String(l || "").toUpperCase().trim());
+          const colIdx = labels.findIndex((lbl) => spec.labels.includes(lbl));
+          if (colIdx === -1) continue;
+
+          for (const athEntry of statGroup.athletes || []) {
+            const athName = athEntry.athlete?.displayName || athEntry.athlete?.shortName || "";
+            if (normalizePlayerName(athName) !== targetNorm) continue;
+
+            const rawVal = (athEntry.stats || [])[colIdx];
+            const parsed = parseFloat(String(rawVal ?? "").replace(/[^0-9.-]/g, ""));
+            if (!Number.isNaN(parsed)) {
+              return parsed;
+            }
+          }
+        }
+      }
+      return null;
+    }
+
+    async function syncLiveNflStatsNow() {
+      const games = nflSlateData.games || [];
+      const players = nflSlateData.players || [];
+      if (!games.length || !players.length) {
+        updateLiveBadge(false, "LIVE SYNC: NO SLATE");
+        return;
+      }
+
+      updateLiveBadge(true, "LIVE SYNC: FETCHING...");
+
+      try {
+        const sbResp = await fetch(`${ESPN_NFL_SCOREBOARD_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!sbResp.ok) throw new Error(`Scoreboard HTTP ${sbResp.status}`);
+        const sbJson = await sbResp.json();
+        const espnEvents = sbJson.events || [];
+
+        // Match slate games to ESPN events by date + team abbreviations
+        const matchedEventByGameId = new Map();
+        for (const g of games) {
+          const gAway = normalizeTeamAbbr(g.away?.abbr || g.matchup?.split("@")[0]);
+          const gHome = normalizeTeamAbbr(g.home?.abbr || g.matchup?.split("@")[1]);
+          for (const ev of espnEvents) {
+            const comp = (ev.competitions || [])[0];
+            if (!comp) continue;
+            const competitors = comp.competitors || [];
+            const homeC = competitors.find((c) => c.homeAway === "home");
+            const awayC = competitors.find((c) => c.homeAway === "away");
+            const eHome = normalizeTeamAbbr(homeC?.team?.abbreviation);
+            const eAway = normalizeTeamAbbr(awayC?.team?.abbreviation);
+            if (eHome === gHome && eAway === gAway) {
+              const hScore = parseInt(homeC?.score ?? "0", 10) || 0;
+              const aScore = parseInt(awayC?.score ?? "0", 10) || 0;
+              nflLiveScoreDiffByGame.set(g.game_id, hScore - aScore);
+              matchedEventByGameId.set(g.game_id, {
+                eventId: ev.id,
+                state: comp.status?.type?.state || "pre",
+                clock: comp.status?.displayClock || "",
+                period: comp.status?.period || 0,
+              });
+              break;
+            }
+          }
+        }
+
+        const activeMarkets = selectedNflMarket === "ALL" ? NFL_MARKET_ORDER : [selectedNflMarket];
+        const summaryCache = new Map();
+        let updatedCount = 0;
+
+        for (const p of players) {
+          const match = matchedEventByGameId.get(p.game_id);
+          if (!match || !match.eventId) continue;
+
+          if (!summaryCache.has(match.eventId)) {
+            const sumResp = await fetch(`${ESPN_NFL_SUMMARY_URL}?event=${match.eventId}&t=${Date.now()}`, {
+              cache: "no-store",
+            });
+            if (sumResp.ok) {
+              summaryCache.set(match.eventId, await sumResp.json());
+            } else {
+              summaryCache.set(match.eventId, null);
+            }
+          }
+
+          const sumJson = summaryCache.get(match.eventId);
+          const boxPlayers = sumJson?.boxscore?.players || [];
+          if (!boxPlayers.length) continue;
+
+          for (const code of activeMarkets) {
+            if (!p.markets || !p.markets[code]) continue;
+            const liveVal = extractNflStatFromBoxscore(boxPlayers, p.name, code);
+            if (liveVal !== null) {
+              const key = `${p.id}__${code}`;
+              const prev = nflLiveOverrides.get(key) || {};
+              nflLiveOverrides.set(key, {
+                ...prev,
+                liveStat: liveVal,
+                gameState: match.state,
+                clock: match.clock,
+                period: match.period,
+              });
+              updatedCount += 1;
+            }
+          }
+        }
+
+        const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        nflLastSyncLabel = `${nowTime} (${updatedCount} stat${updatedCount === 1 ? "" : "s"})`;
+        updateLiveBadge(true, `LIVE SYNC: ${nflLastSyncLabel}`);
+        renderNflBoard();
+      } catch (_) {
+        updateLiveBadge(false, `LIVE SYNC: RETRYING (${nflLastSyncLabel})`);
+      }
+    }
+
+    function getNflRemaining2H(marketObj, half1H, gameObj, overrideObj) {
       const lineVal = Number(marketObj.line ?? 0);
       const htState = gameObj.halftime || {};
       const away1H = Number(htState.away_1h ?? 0);
       const home1H = Number(htState.home_1h ?? 0);
-      const blowout = Math.abs(away1H - home1H) >= 17;
+      const liveDiff = nflLiveScoreDiffByGame.get(gameObj.game_id);
+      const scoreDiff = liveDiff !== undefined ? Math.abs(liveDiff) : Math.abs(away1H - home1H);
+      const blowout = scoreDiff >= 17;
 
       const statKey = marketObj._code;
-      const actual1H = Number((half1H && half1H[statKey]) ?? 0);
+      const baseStat = Number((half1H && half1H[statKey]) ?? 0);
+      const currentStat =
+        overrideObj && overrideObj.liveStat !== undefined ? Number(overrideObj.liveStat) : baseStat;
 
       if (statKey === "LONG_RUSH" || statKey === "LONG_REC") {
-        const cashed = actual1H > lineVal;
+        const cashed = currentStat > lineVal;
         return {
-          detail: cashed
-            ? `Cashed in 1H (1H Long: ${actual1H})`
-            : `Need > ${lineVal} (1H Long: ${actual1H})`,
+          currentStat,
+          needed: cashed ? 0 : lineVal,
+          detail: cashed ? `Cashed (Long: ${currentStat})` : `Need > ${lineVal} (Long: ${currentStat})`,
           blowout,
+          scoreDiff,
         };
       }
 
-      const needed = Math.max(0, Number((lineVal - actual1H).toFixed(1)));
+      const needed = Math.max(0, Number((lineVal - currentStat).toFixed(1)));
       return {
-        detail: `Need ${needed} in 2H (1H: ${actual1H})`,
+        currentStat,
+        needed,
+        detail: `Need ${needed} in 2H (Live: ${currentStat})`,
         blowout,
+        scoreDiff,
       };
+    }
+
+    function updateManualLiveStat(playerId, marketCode, newValue) {
+      const parsed = parseFloat(newValue);
+      const val = Number.isNaN(parsed) ? 0 : parsed;
+      const key = `${playerId}__${marketCode}`;
+      const prev = nflLiveOverrides.get(key) || {};
+      nflLiveOverrides.set(key, { ...prev, liveStat: val });
+      renderNflBoard();
+    }
+
+    function updateManualLiveLine(playerId, marketCode, newLine) {
+      const parsed = parseFloat(newLine);
+      if (Number.isNaN(parsed)) return;
+      const player = (nflSlateData.players || []).find((p) => p.id === playerId);
+      if (player && player.markets && player.markets[marketCode]) {
+        player.markets[marketCode].line = parsed;
+        renderNflBoard();
+      }
     }
 
     async function loadAndRenderNflSlate() {
@@ -455,8 +788,87 @@
       return { label: "PASS", cls: "grade-pass" };
     }
 
+    function renderNflLiveTracker(focusRow, gameObj) {
+      const trackerContainer = document.getElementById("nfl-live-tracker-container");
+      if (!trackerContainer) return;
+
+      if (nflHalfMode !== "2H" || !focusRow) {
+        trackerContainer.innerHTML = "";
+        return;
+      }
+
+      const info = focusRow.halfInfo;
+      const statUnitLabel = `${focusRow.marketLabel} (${focusRow.marketCode})`;
+      const liveDiffRaw = nflLiveScoreDiffByGame.get(focusRow.gameId);
+      const diffDisplay = liveDiffRaw !== undefined ? `${liveDiffRaw >= 0 ? "+" : ""}${liveDiffRaw}` : "0";
+      const scriptText = info.blowout
+        ? `Blowout Watch: ${info.scoreDiff}-pt margin (17+ pt script)`
+        : `Competitive Script: ${info.scoreDiff}-pt margin`;
+
+      trackerContainer.innerHTML = `
+        <div class="live-tracker-card" aria-label="NFL Live and 2H Adjustment Tracker">
+          <div class="tracker-top">
+            <div class="tracker-title-row">
+              <span class="tracker-tag">⚡ NFL LIVE / 2H TRACKER</span>
+              <strong>${focusRow.playerName} (${focusRow.pos})</strong>
+              <span class="p-sub">${focusRow.matchup} • 30m Halves</span>
+            </div>
+
+            <div class="tracker-summary-strip">
+              <span class="stat-chip">Live ${statUnitLabel}: <strong>${info.currentStat}</strong></span>
+              <span class="stat-chip">Line: <strong>${focusRow.line}</strong></span>
+              <span class="stat-chip accent">Need in 2H: <strong>${info.needed}</strong></span>
+              <button type="button" class="ghost-btn" onclick="syncLiveNflStatsNow()">↻ Sync Now</button>
+            </div>
+          </div>
+
+          <div class="tracker-inputs-grid">
+            <div class="tracker-field">
+              <label for="tracker-live-stat">Live / 1H ${statUnitLabel}</label>
+              <input
+                id="tracker-live-stat"
+                class="mini-input"
+                type="number"
+                step="0.5"
+                value="${info.currentStat}"
+                onchange="updateManualLiveStat('${focusRow.playerId}', '${focusRow.marketCode}', this.value)"
+              />
+            </div>
+
+            <div class="tracker-field">
+              <label for="tracker-live-line">Target Line</label>
+              <input
+                id="tracker-live-line"
+                class="mini-input"
+                type="number"
+                step="0.5"
+                value="${focusRow.line}"
+                onchange="updateManualLiveLine('${focusRow.playerId}', '${focusRow.marketCode}', this.value)"
+              />
+            </div>
+
+            <div class="tracker-field">
+              <label for="tracker-score-diff">Score Diff</label>
+              <input
+                id="tracker-score-diff"
+                class="mini-input"
+                type="text"
+                readonly
+                value="${diffDisplay}"
+              />
+            </div>
+          </div>
+
+          <div class="tracker-script-bar">
+            <span>${scriptText}</span>
+            <span>Last ESPN Sync: ${nflLastSyncLabel}</span>
+          </div>
+        </div>`;
+    }
+
     function renderNflBoard() {
       const container = document.getElementById("nfl-board-container");
+      const trackerContainer = document.getElementById("nfl-live-tracker-container");
       if (!container) return;
 
       const gradeFilter = document.getElementById("nfl-grade-filter")?.value || "ALL";
@@ -475,12 +887,15 @@
           const verdict = m.verdict_33 || getNflVerdictBadge(score).label;
           if (gradeFilter !== "ALL" && verdict !== gradeFilter) continue;
 
+          const overrideObj = nflLiveOverrides.get(`${player.id}__${code}`);
           const halfInfo =
             nflHalfMode === "2H"
-              ? getNflRemaining2H({ ...m, _code: code }, player.halftime_1h, game)
+              ? getNflRemaining2H({ ...m, _code: code }, player.halftime_1h, game, overrideObj)
               : null;
 
           rows.push({
+            playerId: player.id,
+            gameId: player.game_id,
             playerName: player.name || "Player",
             pos: player.pos || "FLEX",
             team: player.team || "",
@@ -506,12 +921,15 @@
       rows.sort((a, b) => b.score - a.score);
 
       if (!rows.length) {
+        if (trackerContainer) trackerContainer.innerHTML = "";
         container.innerHTML = `
           <div class="empty-state">
             No NFL prop rows match the active filter yet. Run the <strong>NFL Scout — Auto-Update Slate</strong> workflow or switch back to <strong>All 9 NFL Markets</strong>.
           </div>`;
         return;
       }
+
+      renderNflLiveTracker(rows[0], gamesById[rows[0].gameId] || {});
 
       container.innerHTML = `
         <div class="table-wrap">
