@@ -288,7 +288,6 @@ def fetch_odds_api_nfl_props(
     print(f"[INFO] Loaded live NFL book props for {len(props_map)} player-date entries.")
     return props_map
 
-
 def select_skill_players(
     roster: list,
     norm_date: str,
