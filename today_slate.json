@@ -1,40 +1,11 @@
 {
-  "slate_date": "Dec 13 \u2013 Dec 19, 2026 (Auto NFL Slate)",
-  "generated_at": "2026-12-14T04:10:28.704155+00:00",
+  "slate_date": "Dec 14 \u2013 Dec 20, 2026 (Auto NFL Slate)",
+  "generated_at": "2026-12-14T06:31:17.969415+00:00",
   "rules_version": "4.0",
   "sport": "NFL",
   "half_minutes": 30.0,
   "live_games_active": false,
   "games": [
-    {
-      "game_id": "BUF_GB_2026-12-13",
-      "date": "2026-12-13",
-      "date_label": "Sun, Dec 13",
-      "status": "In Progress",
-      "matchup": "BUF @ GB",
-      "sport": "NFL",
-      "half_minutes": 30.0,
-      "away": {
-        "abbr": "BUF",
-        "name": "Buffalo Bills",
-        "record": "10-2"
-      },
-      "home": {
-        "abbr": "GB",
-        "name": "Green Bay Packers",
-        "record": "7-5"
-      },
-      "kickoff_cst": "7:20 PM CST",
-      "venue": "Lambeau Field",
-      "spread": "TBD",
-      "total": 45.5,
-      "halftime": {
-        "is_live": false,
-        "is_halftime": false,
-        "away_1h": 0,
-        "home_1h": 0
-      }
-    },
     {
       "game_id": "PIT_JAX_2026-12-14",
       "date": "2026-12-14",
@@ -55,7 +26,7 @@
       },
       "kickoff_cst": "7:15 PM CST",
       "venue": "EverBank Stadium",
-      "spread": "JAX -6.5",
+      "spread": "JAX -6",
       "total": 37.5,
       "halftime": {
         "is_live": false,
@@ -113,8 +84,8 @@
       },
       "kickoff_cst": "4:00 PM CST",
       "venue": "Lincoln Financial Field",
-      "spread": "SEA -9.5",
-      "total": 39.5,
+      "spread": "SEA -10",
+      "total": 38.5,
       "halftime": {
         "is_live": false,
         "is_halftime": false,
@@ -138,7 +109,7 @@
       "home": {
         "abbr": "BUF",
         "name": "Buffalo Bills",
-        "record": "10-2"
+        "record": "11-2"
       },
       "kickoff_cst": "7:20 PM CST",
       "venue": "Highmark Stadium",
@@ -150,1903 +121,357 @@
         "away_1h": 0,
         "home_1h": 0
       }
+    },
+    {
+      "game_id": "MIA_GB_2026-12-20",
+      "date": "2026-12-20",
+      "date_label": "Sun, Dec 20",
+      "status": "Scheduled",
+      "matchup": "MIA @ GB",
+      "sport": "NFL",
+      "half_minutes": 30.0,
+      "away": {
+        "abbr": "MIA",
+        "name": "Miami Dolphins",
+        "record": "1-12"
+      },
+      "home": {
+        "abbr": "GB",
+        "name": "Green Bay Packers",
+        "record": "7-6"
+      },
+      "kickoff_cst": "12:00 PM CST",
+      "venue": "Lambeau Field",
+      "spread": "GB -14",
+      "total": 43.5,
+      "halftime": {
+        "is_live": false,
+        "is_halftime": false,
+        "away_1h": 0,
+        "home_1h": 0
+      }
+    },
+    {
+      "game_id": "IND_TEN_2026-12-20",
+      "date": "2026-12-20",
+      "date_label": "Sun, Dec 20",
+      "status": "Scheduled",
+      "matchup": "IND @ TEN",
+      "sport": "NFL",
+      "half_minutes": 30.0,
+      "away": {
+        "abbr": "IND",
+        "name": "Indianapolis Colts",
+        "record": "4-9"
+      },
+      "home": {
+        "abbr": "TEN",
+        "name": "Tennessee Titans",
+        "record": "2-11"
+      },
+      "kickoff_cst": "12:00 PM CST",
+      "venue": "Nissan Stadium",
+      "spread": "TEN -1.5",
+      "total": 47.5,
+      "halftime": {
+        "is_live": false,
+        "is_halftime": false,
+        "away_1h": 0,
+        "home_1h": 0
+      }
+    },
+    {
+      "game_id": "CLE_NYG_2026-12-20",
+      "date": "2026-12-20",
+      "date_label": "Sun, Dec 20",
+      "status": "Scheduled",
+      "matchup": "CLE @ NYG",
+      "sport": "NFL",
+      "half_minutes": 30.0,
+      "away": {
+        "abbr": "CLE",
+        "name": "Cleveland Browns",
+        "record": "8-5"
+      },
+      "home": {
+        "abbr": "NYG",
+        "name": "New York Giants",
+        "record": "7-5-1"
+      },
+      "kickoff_cst": "12:00 PM CST",
+      "venue": "MetLife Stadium",
+      "spread": "NYG -2.5",
+      "total": 38.5,
+      "halftime": {
+        "is_live": false,
+        "is_halftime": false,
+        "away_1h": 0,
+        "home_1h": 0
+      }
+    },
+    {
+      "game_id": "BAL_PIT_2026-12-20",
+      "date": "2026-12-20",
+      "date_label": "Sun, Dec 20",
+      "status": "Scheduled",
+      "matchup": "BAL @ PIT",
+      "sport": "NFL",
+      "half_minutes": 30.0,
+      "away": {
+        "abbr": "BAL",
+        "name": "Baltimore Ravens",
+        "record": "4-9"
+      },
+      "home": {
+        "abbr": "PIT",
+        "name": "Pittsburgh Steelers",
+        "record": "8-4"
+      },
+      "kickoff_cst": "12:00 PM CST",
+      "venue": "Acrisure Stadium",
+      "spread": "PIT -3",
+      "total": 40.5,
+      "halftime": {
+        "is_live": false,
+        "is_halftime": false,
+        "away_1h": 0,
+        "home_1h": 0
+      }
+    },
+    {
+      "game_id": "NO_TB_2026-12-20",
+      "date": "2026-12-20",
+      "date_label": "Sun, Dec 20",
+      "status": "Scheduled",
+      "matchup": "NO @ TB",
+      "sport": "NFL",
+      "half_minutes": 30.0,
+      "away": {
+        "abbr": "NO",
+        "name": "New Orleans Saints",
+        "record": "3-10"
+      },
+      "home": {
+        "abbr": "TB",
+        "name": "Tampa Bay Buccaneers",
+        "record": "5-8"
+      },
+      "kickoff_cst": "12:00 PM CST",
+      "venue": "Raymond James Stadium",
+      "spread": "TB -6.5",
+      "total": 45.5,
+      "halftime": {
+        "is_live": false,
+        "is_halftime": false,
+        "away_1h": 0,
+        "home_1h": 0
+      }
+    },
+    {
+      "game_id": "ATL_WSH_2026-12-20",
+      "date": "2026-12-20",
+      "date_label": "Sun, Dec 20",
+      "status": "Scheduled",
+      "matchup": "ATL @ WSH",
+      "sport": "NFL",
+      "half_minutes": 30.0,
+      "away": {
+        "abbr": "ATL",
+        "name": "Atlanta Falcons",
+        "record": "3-10"
+      },
+      "home": {
+        "abbr": "WSH",
+        "name": "Washington Commanders",
+        "record": "6-6-1"
+      },
+      "kickoff_cst": "12:00 PM CST",
+      "venue": "Northwest Stadium",
+      "spread": "WSH -6",
+      "total": 40.5,
+      "halftime": {
+        "is_live": false,
+        "is_halftime": false,
+        "away_1h": 0,
+        "home_1h": 0
+      }
+    },
+    {
+      "game_id": "CIN_CAR_2026-12-20",
+      "date": "2026-12-20",
+      "date_label": "Sun, Dec 20",
+      "status": "Scheduled",
+      "matchup": "CIN @ CAR",
+      "sport": "NFL",
+      "half_minutes": 30.0,
+      "away": {
+        "abbr": "CIN",
+        "name": "Cincinnati Bengals",
+        "record": "9-4"
+      },
+      "home": {
+        "abbr": "CAR",
+        "name": "Carolina Panthers",
+        "record": "7-6"
+      },
+      "kickoff_cst": "12:00 PM CST",
+      "venue": "Bank of America Stadium",
+      "spread": "CIN -3.5",
+      "total": 53.5,
+      "halftime": {
+        "is_live": false,
+        "is_halftime": false,
+        "away_1h": 0,
+        "home_1h": 0
+      }
+    },
+    {
+      "game_id": "JAX_HOU_2026-12-20",
+      "date": "2026-12-20",
+      "date_label": "Sun, Dec 20",
+      "status": "Scheduled",
+      "matchup": "JAX @ HOU",
+      "sport": "NFL",
+      "half_minutes": 30.0,
+      "away": {
+        "abbr": "JAX",
+        "name": "Jacksonville Jaguars",
+        "record": "8-4"
+      },
+      "home": {
+        "abbr": "HOU",
+        "name": "Houston Texans",
+        "record": "5-8"
+      },
+      "kickoff_cst": "12:00 PM CST",
+      "venue": "Reliant Stadium",
+      "spread": "JAX -2.5",
+      "total": 47.5,
+      "halftime": {
+        "is_live": false,
+        "is_halftime": false,
+        "away_1h": 0,
+        "home_1h": 0
+      }
+    },
+    {
+      "game_id": "NYJ_ARI_2026-12-20",
+      "date": "2026-12-20",
+      "date_label": "Sun, Dec 20",
+      "status": "Scheduled",
+      "matchup": "NYJ @ ARI",
+      "sport": "NFL",
+      "half_minutes": 30.0,
+      "away": {
+        "abbr": "NYJ",
+        "name": "New York Jets",
+        "record": "4-9"
+      },
+      "home": {
+        "abbr": "ARI",
+        "name": "Arizona Cardinals",
+        "record": "4-9"
+      },
+      "kickoff_cst": "3:05 PM CST",
+      "venue": "State Farm Stadium",
+      "spread": "NYJ -3.5",
+      "total": 44.5,
+      "halftime": {
+        "is_live": false,
+        "is_halftime": false,
+        "away_1h": 0,
+        "home_1h": 0
+      }
+    },
+    {
+      "game_id": "DEN_LV_2026-12-20",
+      "date": "2026-12-20",
+      "date_label": "Sun, Dec 20",
+      "status": "Scheduled",
+      "matchup": "DEN @ LV",
+      "sport": "NFL",
+      "half_minutes": 30.0,
+      "away": {
+        "abbr": "DEN",
+        "name": "Denver Broncos",
+        "record": "10-3"
+      },
+      "home": {
+        "abbr": "LV",
+        "name": "Las Vegas Raiders",
+        "record": "5-8"
+      },
+      "kickoff_cst": "3:25 PM CST",
+      "venue": "Allegiant Stadium",
+      "spread": "DEN -5.5",
+      "total": 44.5,
+      "halftime": {
+        "is_live": false,
+        "is_halftime": false,
+        "away_1h": 0,
+        "home_1h": 0
+      }
+    },
+    {
+      "game_id": "DAL_LAR_2026-12-20",
+      "date": "2026-12-20",
+      "date_label": "Sun, Dec 20",
+      "status": "Scheduled",
+      "matchup": "DAL @ LAR",
+      "sport": "NFL",
+      "half_minutes": 30.0,
+      "away": {
+        "abbr": "DAL",
+        "name": "Dallas Cowboys",
+        "record": "5-8"
+      },
+      "home": {
+        "abbr": "LAR",
+        "name": "Los Angeles Rams",
+        "record": "7-6"
+      },
+      "kickoff_cst": "3:25 PM CST",
+      "venue": "SoFi Stadium",
+      "spread": "LAR -4.5",
+      "total": 51.5,
+      "halftime": {
+        "is_live": false,
+        "is_halftime": false,
+        "away_1h": 0,
+        "home_1h": 0
+      }
+    },
+    {
+      "game_id": "DET_MIN_2026-12-20",
+      "date": "2026-12-20",
+      "date_label": "Sun, Dec 20",
+      "status": "Scheduled",
+      "matchup": "DET @ MIN",
+      "sport": "NFL",
+      "half_minutes": 30.0,
+      "away": {
+        "abbr": "DET",
+        "name": "Detroit Lions",
+        "record": "10-3"
+      },
+      "home": {
+        "abbr": "MIN",
+        "name": "Minnesota Vikings",
+        "record": "10-3"
+      },
+      "kickoff_cst": "7:20 PM CST",
+      "venue": "U.S. Bank Stadium",
+      "spread": "MIN -3.5",
+      "total": 46.5,
+      "halftime": {
+        "is_live": false,
+        "is_halftime": false,
+        "away_1h": 0,
+        "home_1h": 0
+      }
     }
   ],
   "players": [
-    {
-      "id": "jordan_love_gb_2026_12_13",
-      "name": "Jordan Love",
-      "headshot_url": "https://a.espncdn.com/i/headshots/nfl/players/full/4036378.png",
-      "team": "GB",
-      "opp": "BUF",
-      "sport": "NFL",
-      "game_id": "BUF_GB_2026-12-13",
-      "date": "2026-12-13",
-      "date_label": "Sun, Dec 13",
-      "pos": "QB",
-      "venue": "Home",
-      "step0_trigger": "0A/0B Live Book Pool",
-      "snap_share": 0.72,
-      "target_share": 0.22,
-      "rush_share": 0.55,
-      "injury_note": "Home \u2022 Lambeau Field",
-      "markets": {
-        "PASS_YDS": {
-          "line": 277.5,
-          "odds": "-115",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 277.5,
-          "best_over_odds": "-115",
-          "best_over_book": "DK",
-          "best_under_line": 282.5,
-          "best_under_odds": "-115",
-          "best_under_book": "HRB",
-          "books": {
-            "DK": {
-              "over_line": 277.5,
-              "over_odds": "-115",
-              "under_line": 277.5,
-              "under_odds": "-115"
-            },
-            "HRB": {
-              "over_line": 282.5,
-              "over_odds": "-115",
-              "under_line": 282.5,
-              "under_odds": "-115"
-            }
-          },
-          "l5": 277.5,
-          "l10": 277.5,
-          "l20": 277.5,
-          "szn": 277.5,
-          "venue_avg": 277.5,
-          "wo_star": 277.5,
-          "l10_logs": [
-            278,
-            278,
-            278,
-            278,
-            278,
-            278,
-            278,
-            278,
-            278,
-            278
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        }
-      },
-      "halftime_1h": {
-        "SNAP_PCT": 0.0,
-        "RUSH_ATT": 0,
-        "RUSH_YDS": 0,
-        "REC": 0,
-        "REC_YDS": 0,
-        "PASS_YDS": 0,
-        "TD": 0,
-        "LONG_RUSH": 0,
-        "LONG_REC": 0,
-        "live_lines": {}
-      }
-    },
-    {
-      "id": "josh_jacobs_gb_2026_12_13",
-      "name": "Josh Jacobs",
-      "headshot_url": "https://a.espncdn.com/i/headshots/nfl/players/full/4047365.png",
-      "team": "GB",
-      "opp": "BUF",
-      "sport": "NFL",
-      "game_id": "BUF_GB_2026-12-13",
-      "date": "2026-12-13",
-      "date_label": "Sun, Dec 13",
-      "pos": "RB",
-      "venue": "Home",
-      "step0_trigger": "0A/0B Live Book Pool",
-      "snap_share": 0.72,
-      "target_share": 0.22,
-      "rush_share": 0.55,
-      "injury_note": "Home \u2022 Lambeau Field",
-      "markets": {
-        "LONG_REC": {
-          "line": 12.5,
-          "odds": "+525",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 12.5,
-          "best_over_odds": "+525",
-          "best_over_book": "HRB",
-          "best_under_line": 12.5,
-          "best_under_odds": "-900",
-          "best_under_book": "HRB",
-          "books": {
-            "HRB": {
-              "over_line": 12.5,
-              "over_odds": "+525",
-              "under_line": 12.5,
-              "under_odds": "-900"
-            }
-          },
-          "l5": 12.5,
-          "l10": 12.5,
-          "l20": 12.5,
-          "szn": 12.5,
-          "venue_avg": 12.5,
-          "wo_star": 12.5,
-          "l10_logs": [
-            12,
-            12,
-            12,
-            12,
-            12,
-            12,
-            12,
-            12,
-            12,
-            12
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "REC_YDS": {
-          "line": 15.5,
-          "odds": "+210",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 15.5,
-          "best_over_odds": "+210",
-          "best_over_book": "HRB",
-          "best_under_line": 15.5,
-          "best_under_odds": "-110",
-          "best_under_book": "HRB",
-          "books": {
-            "HRB": {
-              "over_line": 15.5,
-              "over_odds": "+210"
-            }
-          },
-          "l5": 15.5,
-          "l10": 15.5,
-          "l20": 15.5,
-          "szn": 15.5,
-          "venue_avg": 15.5,
-          "wo_star": 15.5,
-          "l10_logs": [
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "REC": {
-          "line": 3.5,
-          "odds": "+185",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 3.5,
-          "best_over_odds": "+185",
-          "best_over_book": "HRB",
-          "best_under_line": 3.5,
-          "best_under_odds": "-110",
-          "best_under_book": "HRB",
-          "books": {
-            "HRB": {
-              "over_line": 3.5,
-              "over_odds": "+185"
-            }
-          },
-          "l5": 3.5,
-          "l10": 3.5,
-          "l20": 3.5,
-          "szn": 3.5,
-          "venue_avg": 3.5,
-          "wo_star": 3.5,
-          "l10_logs": [
-            4,
-            4,
-            4,
-            4,
-            4,
-            4,
-            4,
-            4,
-            4,
-            4
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "RUSH_ATT": {
-          "line": 20.5,
-          "odds": "-125",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 20.5,
-          "best_over_odds": "-125",
-          "best_over_book": "HRB",
-          "best_under_line": 20.5,
-          "best_under_odds": "-105",
-          "best_under_book": "HRB",
-          "books": {
-            "HRB": {
-              "over_line": 20.5,
-              "over_odds": "-125",
-              "under_line": 20.5,
-              "under_odds": "-105"
-            }
-          },
-          "l5": 20.5,
-          "l10": 20.5,
-          "l20": 20.5,
-          "szn": 20.5,
-          "venue_avg": 20.5,
-          "wo_star": 20.5,
-          "l10_logs": [
-            20,
-            20,
-            20,
-            20,
-            20,
-            20,
-            20,
-            20,
-            20,
-            20
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "LONG_RUSH": {
-          "line": 17.5,
-          "odds": "+500",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 17.5,
-          "best_over_odds": "+500",
-          "best_over_book": "HRB",
-          "best_under_line": 17.5,
-          "best_under_odds": "-800",
-          "best_under_book": "HRB",
-          "books": {
-            "HRB": {
-              "over_line": 17.5,
-              "over_odds": "+500",
-              "under_line": 17.5,
-              "under_odds": "-800"
-            }
-          },
-          "l5": 17.5,
-          "l10": 17.5,
-          "l20": 17.5,
-          "szn": 17.5,
-          "venue_avg": 17.5,
-          "wo_star": 17.5,
-          "l10_logs": [
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "RUSH_REC_YDS": {
-          "line": 107.5,
-          "odds": "-110",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 107.5,
-          "best_over_odds": "-110",
-          "best_over_book": "HRB",
-          "best_under_line": 107.5,
-          "best_under_odds": "-120",
-          "best_under_book": "HRB",
-          "books": {
-            "HRB": {
-              "over_line": 107.5,
-              "over_odds": "-110",
-              "under_line": 107.5,
-              "under_odds": "-120"
-            }
-          },
-          "l5": 107.5,
-          "l10": 107.5,
-          "l20": 107.5,
-          "szn": 107.5,
-          "venue_avg": 107.5,
-          "wo_star": 107.5,
-          "l10_logs": [
-            108,
-            108,
-            108,
-            108,
-            108,
-            108,
-            108,
-            108,
-            108,
-            108
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "RUSH_YDS": {
-          "line": 85.5,
-          "odds": "-105",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 85.5,
-          "best_over_odds": "-105",
-          "best_over_book": "HRB",
-          "best_under_line": 85.5,
-          "best_under_odds": "-110",
-          "best_under_book": "HRB",
-          "books": {
-            "HRB": {
-              "over_line": 85.5,
-              "over_odds": "-105"
-            }
-          },
-          "l5": 85.5,
-          "l10": 85.5,
-          "l20": 85.5,
-          "szn": 85.5,
-          "venue_avg": 85.5,
-          "wo_star": 85.5,
-          "l10_logs": [
-            86,
-            86,
-            86,
-            86,
-            86,
-            86,
-            86,
-            86,
-            86,
-            86
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        }
-      },
-      "halftime_1h": {
-        "SNAP_PCT": 0.0,
-        "RUSH_ATT": 0,
-        "RUSH_YDS": 0,
-        "REC": 0,
-        "REC_YDS": 0,
-        "PASS_YDS": 0,
-        "TD": 0,
-        "LONG_RUSH": 0,
-        "LONG_REC": 0,
-        "live_lines": {}
-      }
-    },
-    {
-      "id": "matthew_golden_gb_2026_12_13",
-      "name": "Matthew Golden",
-      "headshot_url": "https://a.espncdn.com/i/headshots/nfl/players/full/4701936.png",
-      "team": "GB",
-      "opp": "BUF",
-      "sport": "NFL",
-      "game_id": "BUF_GB_2026-12-13",
-      "date": "2026-12-13",
-      "date_label": "Sun, Dec 13",
-      "pos": "WR",
-      "venue": "Home",
-      "step0_trigger": "0A/0B Live Book Pool",
-      "snap_share": 0.72,
-      "target_share": 0.22,
-      "rush_share": 0.55,
-      "injury_note": "Home \u2022 Lambeau Field",
-      "markets": {
-        "REC_YDS": {
-          "line": 94.5,
-          "odds": "+105",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 94.5,
-          "best_over_odds": "+105",
-          "best_over_book": "DK",
-          "best_under_line": 95.5,
-          "best_under_odds": "-115",
-          "best_under_book": "HRB",
-          "books": {
-            "DK": {
-              "over_line": 94.5,
-              "over_odds": "+105",
-              "under_line": 94.5,
-              "under_odds": "-140"
-            },
-            "HRB": {
-              "over_line": 95.5,
-              "over_odds": "-115",
-              "under_line": 95.5,
-              "under_odds": "-115"
-            }
-          },
-          "l5": 94.5,
-          "l10": 94.5,
-          "l20": 94.5,
-          "szn": 94.5,
-          "venue_avg": 94.5,
-          "wo_star": 94.5,
-          "l10_logs": [
-            94,
-            94,
-            94,
-            94,
-            94,
-            94,
-            94,
-            94,
-            94,
-            94
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "REC": {
-          "line": 4.5,
-          "odds": "+115",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 4.5,
-          "best_over_odds": "+115",
-          "best_over_book": "DK",
-          "best_under_line": 4.5,
-          "best_under_odds": "-155",
-          "best_under_book": "DK",
-          "books": {
-            "DK": {
-              "over_line": 4.5,
-              "over_odds": "+115",
-              "under_line": 4.5,
-              "under_odds": "-155"
-            },
-            "HRB": {
-              "over_line": 4.5,
-              "over_odds": "+105",
-              "under_line": 4.5,
-              "under_odds": "-135"
-            }
-          },
-          "l5": 4.5,
-          "l10": 4.5,
-          "l20": 4.5,
-          "szn": 4.5,
-          "venue_avg": 4.5,
-          "wo_star": 4.5,
-          "l10_logs": [
-            4,
-            4,
-            4,
-            4,
-            4,
-            4,
-            4,
-            4,
-            4,
-            4
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "LONG_REC": {
-          "line": 38.5,
-          "odds": "+1000",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 38.5,
-          "best_over_odds": "+1000",
-          "best_over_book": "HRB",
-          "best_under_line": 38.5,
-          "best_under_odds": "-2000",
-          "best_under_book": "HRB",
-          "books": {
-            "HRB": {
-              "over_line": 38.5,
-              "over_odds": "+1000",
-              "under_line": 38.5,
-              "under_odds": "-2000"
-            }
-          },
-          "l5": 38.5,
-          "l10": 38.5,
-          "l20": 38.5,
-          "szn": 38.5,
-          "venue_avg": 38.5,
-          "wo_star": 38.5,
-          "l10_logs": [
-            38,
-            38,
-            38,
-            38,
-            38,
-            38,
-            38,
-            38,
-            38,
-            38
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        }
-      },
-      "halftime_1h": {
-        "SNAP_PCT": 0.0,
-        "RUSH_ATT": 0,
-        "RUSH_YDS": 0,
-        "REC": 0,
-        "REC_YDS": 0,
-        "PASS_YDS": 0,
-        "TD": 0,
-        "LONG_RUSH": 0,
-        "LONG_REC": 0,
-        "live_lines": {}
-      }
-    },
-    {
-      "id": "christian_watson_gb_2026_12_13",
-      "name": "Christian Watson",
-      "headshot_url": "https://a.espncdn.com/i/headshots/nfl/players/full/4248528.png",
-      "team": "GB",
-      "opp": "BUF",
-      "sport": "NFL",
-      "game_id": "BUF_GB_2026-12-13",
-      "date": "2026-12-13",
-      "date_label": "Sun, Dec 13",
-      "pos": "WR",
-      "venue": "Home",
-      "step0_trigger": "0A/0B Live Book Pool",
-      "snap_share": 0.72,
-      "target_share": 0.22,
-      "rush_share": 0.55,
-      "injury_note": "Home \u2022 Lambeau Field",
-      "markets": {
-        "REC_YDS": {
-          "line": 48.5,
-          "odds": "+115",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 48.5,
-          "best_over_odds": "+115",
-          "best_over_book": "DK",
-          "best_under_line": 48.5,
-          "best_under_odds": "-155",
-          "best_under_book": "DK",
-          "books": {
-            "DK": {
-              "over_line": 48.5,
-              "over_odds": "+115",
-              "under_line": 48.5,
-              "under_odds": "-155"
-            },
-            "HRB": {
-              "over_line": 48.5,
-              "over_odds": "-105",
-              "under_line": 48.5,
-              "under_odds": "-125"
-            }
-          },
-          "l5": 48.5,
-          "l10": 48.5,
-          "l20": 48.5,
-          "szn": 48.5,
-          "venue_avg": 48.5,
-          "wo_star": 48.5,
-          "l10_logs": [
-            48,
-            48,
-            48,
-            48,
-            48,
-            48,
-            48,
-            48,
-            48,
-            48
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "REC": {
-          "line": 6.5,
-          "odds": "+125",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 6.5,
-          "best_over_odds": "+125",
-          "best_over_book": "DK",
-          "best_under_line": 6.5,
-          "best_under_odds": "-170",
-          "best_under_book": "DK",
-          "books": {
-            "DK": {
-              "over_line": 6.5,
-              "over_odds": "+125",
-              "under_line": 6.5,
-              "under_odds": "-170"
-            },
-            "HRB": {
-              "over_line": 6.5,
-              "over_odds": "-110",
-              "under_line": 6.5,
-              "under_odds": "-120"
-            }
-          },
-          "l5": 6.5,
-          "l10": 6.5,
-          "l20": 6.5,
-          "szn": 6.5,
-          "venue_avg": 6.5,
-          "wo_star": 6.5,
-          "l10_logs": [
-            6,
-            6,
-            6,
-            6,
-            6,
-            6,
-            6,
-            6,
-            6,
-            6
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "LONG_REC": {
-          "line": 13.5,
-          "odds": "-110",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 13.5,
-          "best_over_odds": "-110",
-          "best_over_book": "HRB",
-          "best_under_line": 13.5,
-          "best_under_odds": "-120",
-          "best_under_book": "HRB",
-          "books": {
-            "HRB": {
-              "over_line": 13.5,
-              "over_odds": "-110",
-              "under_line": 13.5,
-              "under_odds": "-120"
-            }
-          },
-          "l5": 13.5,
-          "l10": 13.5,
-          "l20": 13.5,
-          "szn": 13.5,
-          "venue_avg": 13.5,
-          "wo_star": 13.5,
-          "l10_logs": [
-            14,
-            14,
-            14,
-            14,
-            14,
-            14,
-            14,
-            14,
-            14,
-            14
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        }
-      },
-      "halftime_1h": {
-        "SNAP_PCT": 0.0,
-        "RUSH_ATT": 0,
-        "RUSH_YDS": 0,
-        "REC": 0,
-        "REC_YDS": 0,
-        "PASS_YDS": 0,
-        "TD": 0,
-        "LONG_RUSH": 0,
-        "LONG_REC": 0,
-        "live_lines": {}
-      }
-    },
-    {
-      "id": "josh_allen_buf_2026_12_13",
-      "name": "Josh Allen",
-      "headshot_url": "https://a.espncdn.com/i/headshots/nfl/players/full/3918298.png",
-      "team": "BUF",
-      "opp": "GB",
-      "sport": "NFL",
-      "game_id": "BUF_GB_2026-12-13",
-      "date": "2026-12-13",
-      "date_label": "Sun, Dec 13",
-      "pos": "QB",
-      "venue": "Away",
-      "step0_trigger": "0A/0B Live Book Pool",
-      "snap_share": 0.72,
-      "target_share": 0.22,
-      "rush_share": 0.55,
-      "injury_note": "Away \u2022 Lambeau Field",
-      "markets": {
-        "RUSH_YDS": {
-          "line": 18.5,
-          "odds": "-110",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 18.5,
-          "best_over_odds": "-110",
-          "best_over_book": "DK",
-          "best_under_line": 18.5,
-          "best_under_odds": "-120",
-          "best_under_book": "DK",
-          "books": {
-            "DK": {
-              "over_line": 18.5,
-              "over_odds": "-110",
-              "under_line": 18.5,
-              "under_odds": "-120"
-            },
-            "HRB": {
-              "over_line": 18.5,
-              "over_odds": "-115",
-              "under_line": 18.5,
-              "under_odds": "-115"
-            }
-          },
-          "l5": 18.5,
-          "l10": 18.5,
-          "l20": 18.5,
-          "szn": 18.5,
-          "venue_avg": 18.5,
-          "wo_star": 18.5,
-          "l10_logs": [
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18,
-            18
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "PASS_YDS": {
-          "line": 277.5,
-          "odds": "-115",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 277.5,
-          "best_over_odds": "-115",
-          "best_over_book": "HRB",
-          "best_under_line": 277.5,
-          "best_under_odds": "-115",
-          "best_under_book": "HRB",
-          "books": {
-            "HRB": {
-              "over_line": 277.5,
-              "over_odds": "-115",
-              "under_line": 277.5,
-              "under_odds": "-115"
-            }
-          },
-          "l5": 277.5,
-          "l10": 277.5,
-          "l20": 277.5,
-          "szn": 277.5,
-          "venue_avg": 277.5,
-          "wo_star": 277.5,
-          "l10_logs": [
-            278,
-            278,
-            278,
-            278,
-            278,
-            278,
-            278,
-            278,
-            278,
-            278
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "LONG_RUSH": {
-          "line": 9.5,
-          "odds": "+180",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 9.5,
-          "best_over_odds": "+180",
-          "best_over_book": "HRB",
-          "best_under_line": 9.5,
-          "best_under_odds": "-240",
-          "best_under_book": "HRB",
-          "books": {
-            "HRB": {
-              "over_line": 9.5,
-              "over_odds": "+180",
-              "under_line": 9.5,
-              "under_odds": "-240"
-            }
-          },
-          "l5": 9.5,
-          "l10": 9.5,
-          "l20": 9.5,
-          "szn": 9.5,
-          "venue_avg": 9.5,
-          "wo_star": 9.5,
-          "l10_logs": [
-            10,
-            10,
-            10,
-            10,
-            10,
-            10,
-            10,
-            10,
-            10,
-            10
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        }
-      },
-      "halftime_1h": {
-        "SNAP_PCT": 0.0,
-        "RUSH_ATT": 0,
-        "RUSH_YDS": 0,
-        "REC": 0,
-        "REC_YDS": 0,
-        "PASS_YDS": 0,
-        "TD": 0,
-        "LONG_RUSH": 0,
-        "LONG_REC": 0,
-        "live_lines": {}
-      }
-    },
-    {
-      "id": "james_cook_iii_buf_2026_12_13",
-      "name": "James Cook III",
-      "headshot_url": "https://a.espncdn.com/i/headshots/nfl/players/full/4379399.png",
-      "team": "BUF",
-      "opp": "GB",
-      "sport": "NFL",
-      "game_id": "BUF_GB_2026-12-13",
-      "date": "2026-12-13",
-      "date_label": "Sun, Dec 13",
-      "pos": "RB",
-      "venue": "Away",
-      "step0_trigger": "0A/0B Live Book Pool",
-      "snap_share": 0.72,
-      "target_share": 0.22,
-      "rush_share": 0.55,
-      "injury_note": "Away \u2022 Lambeau Field",
-      "markets": {
-        "REC_YDS": {
-          "line": 21.5,
-          "odds": "+170",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 21.5,
-          "best_over_odds": "+170",
-          "best_over_book": "DK",
-          "best_under_line": 21.5,
-          "best_under_odds": "-235",
-          "best_under_book": "DK",
-          "books": {
-            "DK": {
-              "over_line": 21.5,
-              "over_odds": "+170",
-              "under_line": 21.5,
-              "under_odds": "-235"
-            }
-          },
-          "l5": 21.5,
-          "l10": 21.5,
-          "l20": 21.5,
-          "szn": 21.5,
-          "venue_avg": 21.5,
-          "wo_star": 21.5,
-          "l10_logs": [
-            22,
-            22,
-            22,
-            22,
-            22,
-            22,
-            22,
-            22,
-            22,
-            22
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "REC": {
-          "line": 1.5,
-          "odds": "+135",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 1.5,
-          "best_over_odds": "+135",
-          "best_over_book": "HRB",
-          "best_under_line": 3.5,
-          "best_under_odds": "-210",
-          "best_under_book": "DK",
-          "books": {
-            "DK": {
-              "over_line": 3.5,
-              "over_odds": "+155",
-              "under_line": 3.5,
-              "under_odds": "-210"
-            },
-            "HRB": {
-              "over_line": 1.5,
-              "over_odds": "+135",
-              "under_line": 1.5,
-              "under_odds": "-175"
-            }
-          },
-          "l5": 1.5,
-          "l10": 1.5,
-          "l20": 1.5,
-          "szn": 1.5,
-          "venue_avg": 1.5,
-          "wo_star": 1.5,
-          "l10_logs": [
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "RUSH_REC_YDS": {
-          "line": 118.5,
-          "odds": "-125",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 118.5,
-          "best_over_odds": "-125",
-          "best_over_book": "DK",
-          "best_under_line": 122.5,
-          "best_under_odds": "-115",
-          "best_under_book": "HRB",
-          "books": {
-            "DK": {
-              "over_line": 118.5,
-              "over_odds": "-125",
-              "under_line": 118.5,
-              "under_odds": "-110"
-            },
-            "HRB": {
-              "over_line": 122.5,
-              "over_odds": "-115",
-              "under_line": 122.5,
-              "under_odds": "-115"
-            }
-          },
-          "l5": 118.5,
-          "l10": 118.5,
-          "l20": 118.5,
-          "szn": 118.5,
-          "venue_avg": 118.5,
-          "wo_star": 118.5,
-          "l10_logs": [
-            118,
-            118,
-            118,
-            118,
-            118,
-            118,
-            118,
-            118,
-            118,
-            118
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "RUSH_YDS": {
-          "line": 94.5,
-          "odds": "-125",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 94.5,
-          "best_over_odds": "-125",
-          "best_over_book": "DK",
-          "best_under_line": 97.5,
-          "best_under_odds": "-115",
-          "best_under_book": "HRB",
-          "books": {
-            "DK": {
-              "over_line": 94.5,
-              "over_odds": "-125",
-              "under_line": 94.5,
-              "under_odds": "-110"
-            },
-            "HRB": {
-              "over_line": 97.5,
-              "over_odds": "-115",
-              "under_line": 97.5,
-              "under_odds": "-115"
-            }
-          },
-          "l5": 94.5,
-          "l10": 94.5,
-          "l20": 94.5,
-          "szn": 94.5,
-          "venue_avg": 94.5,
-          "wo_star": 94.5,
-          "l10_logs": [
-            94,
-            94,
-            94,
-            94,
-            94,
-            94,
-            94,
-            94,
-            94,
-            94
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "RUSH_ATT": {
-          "line": 16.5,
-          "odds": "-110",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 16.5,
-          "best_over_odds": "-110",
-          "best_over_book": "HRB",
-          "best_under_line": 16.5,
-          "best_under_odds": "-120",
-          "best_under_book": "HRB",
-          "books": {
-            "HRB": {
-              "over_line": 16.5,
-              "over_odds": "-110",
-              "under_line": 16.5,
-              "under_odds": "-120"
-            }
-          },
-          "l5": 16.5,
-          "l10": 16.5,
-          "l20": 16.5,
-          "szn": 16.5,
-          "venue_avg": 16.5,
-          "wo_star": 16.5,
-          "l10_logs": [
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "LONG_RUSH": {
-          "line": 34.5,
-          "odds": "+1750",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 34.5,
-          "best_over_odds": "+1750",
-          "best_over_book": "HRB",
-          "best_under_line": 34.5,
-          "best_under_odds": "-6000",
-          "best_under_book": "HRB",
-          "books": {
-            "HRB": {
-              "over_line": 34.5,
-              "over_odds": "+1750",
-              "under_line": 34.5,
-              "under_odds": "-6000"
-            }
-          },
-          "l5": 34.5,
-          "l10": 34.5,
-          "l20": 34.5,
-          "szn": 34.5,
-          "venue_avg": 34.5,
-          "wo_star": 34.5,
-          "l10_logs": [
-            34,
-            34,
-            34,
-            34,
-            34,
-            34,
-            34,
-            34,
-            34,
-            34
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        }
-      },
-      "halftime_1h": {
-        "SNAP_PCT": 0.0,
-        "RUSH_ATT": 0,
-        "RUSH_YDS": 0,
-        "REC": 0,
-        "REC_YDS": 0,
-        "PASS_YDS": 0,
-        "TD": 0,
-        "LONG_RUSH": 0,
-        "LONG_REC": 0,
-        "live_lines": {}
-      }
-    },
-    {
-      "id": "ty_johnson_buf_2026_12_13",
-      "name": "Ty Johnson",
-      "headshot_url": "https://a.espncdn.com/i/headshots/nfl/players/full/3915411.png",
-      "team": "BUF",
-      "opp": "GB",
-      "sport": "NFL",
-      "game_id": "BUF_GB_2026-12-13",
-      "date": "2026-12-13",
-      "date_label": "Sun, Dec 13",
-      "pos": "RB",
-      "venue": "Away",
-      "step0_trigger": "0A/0B Live Book Pool",
-      "snap_share": 0.72,
-      "target_share": 0.22,
-      "rush_share": 0.55,
-      "injury_note": "Away \u2022 Lambeau Field",
-      "markets": {
-        "REC_YDS": {
-          "line": 2.5,
-          "odds": "-120",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 2.5,
-          "best_over_odds": "-120",
-          "best_over_book": "HRB",
-          "best_under_line": 3.5,
-          "best_under_odds": "-115",
-          "best_under_book": "DK",
-          "books": {
-            "DK": {
-              "over_line": 3.5,
-              "over_odds": "-120",
-              "under_line": 3.5,
-              "under_odds": "-115"
-            },
-            "HRB": {
-              "over_line": 2.5,
-              "over_odds": "-120",
-              "under_line": 2.5,
-              "under_odds": "-110"
-            }
-          },
-          "l5": 2.5,
-          "l10": 2.5,
-          "l20": 2.5,
-          "szn": 2.5,
-          "venue_avg": 2.5,
-          "wo_star": 2.5,
-          "l10_logs": [
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "REC": {
-          "line": 1.5,
-          "odds": "-150",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 1.5,
-          "best_over_odds": "-150",
-          "best_over_book": "DK",
-          "best_under_line": 1.5,
-          "best_under_odds": "+110",
-          "best_under_book": "DK",
-          "books": {
-            "DK": {
-              "over_line": 1.5,
-              "over_odds": "-150",
-              "under_line": 1.5,
-              "under_odds": "+110"
-            },
-            "HRB": {
-              "over_line": 1.5,
-              "over_odds": "-140",
-              "under_line": 1.5,
-              "under_odds": "+110"
-            }
-          },
-          "l5": 1.5,
-          "l10": 1.5,
-          "l20": 1.5,
-          "szn": 1.5,
-          "venue_avg": 1.5,
-          "wo_star": 1.5,
-          "l10_logs": [
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "RUSH_REC_YDS": {
-          "line": 3.5,
-          "odds": "-120",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 3.5,
-          "best_over_odds": "-120",
-          "best_over_book": "HRB",
-          "best_under_line": 5.5,
-          "best_under_odds": "-125",
-          "best_under_book": "DK",
-          "books": {
-            "DK": {
-              "over_line": 5.5,
-              "over_odds": "-110",
-              "under_line": 5.5,
-              "under_odds": "-125"
-            },
-            "HRB": {
-              "over_line": 3.5,
-              "over_odds": "-120",
-              "under_line": 3.5,
-              "under_odds": "-110"
-            }
-          },
-          "l5": 3.5,
-          "l10": 3.5,
-          "l20": 3.5,
-          "szn": 3.5,
-          "venue_avg": 3.5,
-          "wo_star": 3.5,
-          "l10_logs": [
-            4,
-            4,
-            4,
-            4,
-            4,
-            4,
-            4,
-            4,
-            4,
-            4
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "LONG_REC": {
-          "line": 0.5,
-          "odds": "-105",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 0.5,
-          "best_over_odds": "-105",
-          "best_over_book": "HRB",
-          "best_under_line": 0.5,
-          "best_under_odds": "-125",
-          "best_under_book": "HRB",
-          "books": {
-            "HRB": {
-              "over_line": 0.5,
-              "over_odds": "-105",
-              "under_line": 0.5,
-              "under_odds": "-125"
-            }
-          },
-          "l5": 0.5,
-          "l10": 0.5,
-          "l20": 0.5,
-          "szn": 0.5,
-          "venue_avg": 0.5,
-          "wo_star": 0.5,
-          "l10_logs": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        }
-      },
-      "halftime_1h": {
-        "SNAP_PCT": 0.0,
-        "RUSH_ATT": 0,
-        "RUSH_YDS": 0,
-        "REC": 0,
-        "REC_YDS": 0,
-        "PASS_YDS": 0,
-        "TD": 0,
-        "LONG_RUSH": 0,
-        "LONG_REC": 0,
-        "live_lines": {}
-      }
-    },
-    {
-      "id": "keon_coleman_buf_2026_12_13",
-      "name": "Keon Coleman",
-      "headshot_url": "https://a.espncdn.com/i/headshots/nfl/players/full/4635008.png",
-      "team": "BUF",
-      "opp": "GB",
-      "sport": "NFL",
-      "game_id": "BUF_GB_2026-12-13",
-      "date": "2026-12-13",
-      "date_label": "Sun, Dec 13",
-      "pos": "WR",
-      "venue": "Away",
-      "step0_trigger": "0A/0B Live Book Pool",
-      "snap_share": 0.72,
-      "target_share": 0.22,
-      "rush_share": 0.55,
-      "injury_note": "Away \u2022 Lambeau Field",
-      "markets": {
-        "REC_YDS": {
-          "line": 15.5,
-          "odds": "+110",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 15.5,
-          "best_over_odds": "+110",
-          "best_over_book": "DK",
-          "best_under_line": 15.5,
-          "best_under_odds": "-150",
-          "best_under_book": "DK",
-          "books": {
-            "DK": {
-              "over_line": 15.5,
-              "over_odds": "+110",
-              "under_line": 15.5,
-              "under_odds": "-150"
-            },
-            "HRB": {
-              "over_line": 15.5,
-              "over_odds": "+100",
-              "under_line": 15.5,
-              "under_odds": "-135"
-            }
-          },
-          "l5": 15.5,
-          "l10": 15.5,
-          "l20": 15.5,
-          "szn": 15.5,
-          "venue_avg": 15.5,
-          "wo_star": 15.5,
-          "l10_logs": [
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "REC": {
-          "line": 1.5,
-          "odds": "+105",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 1.5,
-          "best_over_odds": "+105",
-          "best_over_book": "DK",
-          "best_under_line": 1.5,
-          "best_under_odds": "-145",
-          "best_under_book": "DK",
-          "books": {
-            "DK": {
-              "over_line": 1.5,
-              "over_odds": "+105",
-              "under_line": 1.5,
-              "under_odds": "-145"
-            },
-            "HRB": {
-              "over_line": 1.5,
-              "over_odds": "-105",
-              "under_line": 1.5,
-              "under_odds": "-125"
-            }
-          },
-          "l5": 1.5,
-          "l10": 1.5,
-          "l20": 1.5,
-          "szn": 1.5,
-          "venue_avg": 1.5,
-          "wo_star": 1.5,
-          "l10_logs": [
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2,
-            2
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        },
-        "LONG_REC": {
-          "line": 15.5,
-          "odds": "+425",
-          "side": "OVER",
-          "line_source": "BOOK",
-          "best_over_line": 15.5,
-          "best_over_odds": "+425",
-          "best_over_book": "HRB",
-          "best_under_line": 15.5,
-          "best_under_odds": "-650",
-          "best_under_book": "HRB",
-          "books": {
-            "HRB": {
-              "over_line": 15.5,
-              "over_odds": "+425",
-              "under_line": 15.5,
-              "under_odds": "-650"
-            }
-          },
-          "l5": 15.5,
-          "l10": 15.5,
-          "l20": 15.5,
-          "szn": 15.5,
-          "venue_avg": 15.5,
-          "wo_star": 15.5,
-          "l10_logs": [
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16,
-            16
-          ],
-          "l10_labels": [
-            "G1",
-            "G2",
-            "G3",
-            "G4",
-            "G5",
-            "G6",
-            "G7",
-            "G8",
-            "G9",
-            "G10"
-          ],
-          "score_33": 65,
-          "verdict_33": "LEAN"
-        }
-      },
-      "halftime_1h": {
-        "SNAP_PCT": 0.0,
-        "RUSH_ATT": 0,
-        "RUSH_YDS": 0,
-        "REC": 0,
-        "REC_YDS": 0,
-        "PASS_YDS": 0,
-        "TD": 0,
-        "LONG_RUSH": 0,
-        "LONG_REC": 0,
-        "live_lines": {}
-      }
-    },
     {
       "id": "trevor_lawrence_jax_2026_12_14",
       "name": "Trevor Lawrence",
@@ -2066,22 +491,22 @@
       "injury_note": "Home \u2022 EverBank Stadium",
       "markets": {
         "PASS_YDS": {
-          "line": 228.5,
-          "odds": "-111",
+          "line": 225.5,
+          "odds": "-113",
           "side": "OVER",
           "line_source": "BOOK",
-          "best_over_line": 228.5,
-          "best_over_odds": "-111",
+          "best_over_line": 225.5,
+          "best_over_odds": "-113",
           "best_over_book": "DK",
           "best_under_line": 228.5,
-          "best_under_odds": "-113",
-          "best_under_book": "DK",
+          "best_under_odds": "-115",
+          "best_under_book": "HRB",
           "books": {
             "DK": {
-              "over_line": 228.5,
-              "over_odds": "-111",
-              "under_line": 228.5,
-              "under_odds": "-113"
+              "over_line": 225.5,
+              "over_odds": "-113",
+              "under_line": 225.5,
+              "under_odds": "-111"
             },
             "HRB": {
               "over_line": 228.5,
@@ -2090,23 +515,23 @@
               "under_odds": "-115"
             }
           },
-          "l5": 228.5,
-          "l10": 228.5,
-          "l20": 228.5,
-          "szn": 228.5,
-          "venue_avg": 228.5,
-          "wo_star": 228.5,
+          "l5": 225.5,
+          "l10": 225.5,
+          "l20": 225.5,
+          "szn": 225.5,
+          "venue_avg": 225.5,
+          "wo_star": 225.5,
           "l10_logs": [
-            228,
-            228,
-            228,
-            228,
-            228,
-            228,
-            228,
-            228,
-            228,
-            228
+            226,
+            226,
+            226,
+            226,
+            226,
+            226,
+            226,
+            226,
+            226,
+            226
           ],
           "l10_labels": [
             "G1",
@@ -2131,9 +556,9 @@
           "best_over_line": 9.5,
           "best_over_odds": "-118",
           "best_over_book": "DK",
-          "best_under_line": 9.5,
-          "best_under_odds": "-106",
-          "best_under_book": "DK",
+          "best_under_line": 10.5,
+          "best_under_odds": "-120",
+          "best_under_book": "HRB",
           "books": {
             "DK": {
               "over_line": 9.5,
@@ -2142,10 +567,10 @@
               "under_odds": "-106"
             },
             "HRB": {
-              "over_line": 9.5,
-              "over_odds": "-120",
-              "under_line": 9.5,
-              "under_odds": "-110"
+              "over_line": 10.5,
+              "over_odds": "-110",
+              "under_line": 10.5,
+              "under_odds": "-120"
             }
           },
           "l5": 9.5,
@@ -2215,11 +640,11 @@
       "markets": {
         "RUSH_YDS": {
           "line": 49.5,
-          "odds": "-113",
+          "odds": "-110",
           "side": "OVER",
           "line_source": "BOOK",
           "best_over_line": 49.5,
-          "best_over_odds": "-113",
+          "best_over_odds": "-110",
           "best_over_book": "DK",
           "best_under_line": 50.5,
           "best_under_odds": "-115",
@@ -2227,9 +652,9 @@
           "books": {
             "DK": {
               "over_line": 49.5,
-              "over_odds": "-113",
+              "over_odds": "-110",
               "under_line": 49.5,
-              "under_odds": "-111"
+              "under_odds": "-114"
             },
             "HRB": {
               "over_line": 50.5,
@@ -2304,13 +729,13 @@
       "injury_note": "Home \u2022 EverBank Stadium",
       "markets": {
         "LONG_REC": {
-          "line": 18.5,
-          "odds": "-111",
+          "line": 17.5,
+          "odds": "-115",
           "side": "OVER",
           "line_source": "BOOK",
-          "best_over_line": 18.5,
-          "best_over_odds": "-111",
-          "best_over_book": "DK",
+          "best_over_line": 17.5,
+          "best_over_odds": "-115",
+          "best_over_book": "HRB",
           "best_under_line": 18.5,
           "best_under_odds": "-117",
           "best_under_book": "DK",
@@ -2322,18 +747,18 @@
               "under_odds": "-117"
             },
             "HRB": {
-              "over_line": 18.5,
+              "over_line": 17.5,
               "over_odds": "-115",
-              "under_line": 18.5,
+              "under_line": 17.5,
               "under_odds": "-115"
             }
           },
-          "l5": 18.5,
-          "l10": 18.5,
-          "l20": 18.5,
-          "szn": 18.5,
-          "venue_avg": 18.5,
-          "wo_star": 18.5,
+          "l5": 17.5,
+          "l10": 17.5,
+          "l20": 17.5,
+          "szn": 17.5,
+          "venue_avg": 17.5,
+          "wo_star": 17.5,
           "l10_logs": [
             18,
             18,
@@ -3187,11 +1612,11 @@
       "markets": {
         "LONG_REC": {
           "line": 9.5,
-          "odds": "-120",
+          "odds": "-110",
           "side": "OVER",
           "line_source": "BOOK",
           "best_over_line": 9.5,
-          "best_over_odds": "-120",
+          "best_over_odds": "-110",
           "best_over_book": "HRB",
           "best_under_line": 10.5,
           "best_under_odds": "-125",
@@ -3205,9 +1630,9 @@
             },
             "HRB": {
               "over_line": 9.5,
-              "over_odds": "-120",
+              "over_odds": "-110",
               "under_line": 9.5,
-              "under_odds": "-110"
+              "under_odds": "-120"
             }
           },
           "l5": 9.5,
@@ -3476,22 +1901,22 @@
           "verdict_33": "LEAN"
         },
         "RUSH_REC_YDS": {
-          "line": 74.5,
-          "odds": "-115",
+          "line": 75.5,
+          "odds": "-112",
           "side": "OVER",
           "line_source": "BOOK",
-          "best_over_line": 74.5,
-          "best_over_odds": "-115",
+          "best_over_line": 75.5,
+          "best_over_odds": "-112",
           "best_over_book": "DK",
           "best_under_line": 75.5,
-          "best_under_odds": "-115",
-          "best_under_book": "HRB",
+          "best_under_odds": "-114",
+          "best_under_book": "DK",
           "books": {
             "DK": {
-              "over_line": 74.5,
-              "over_odds": "-115",
-              "under_line": 74.5,
-              "under_odds": "-111"
+              "over_line": 75.5,
+              "over_odds": "-112",
+              "under_line": 75.5,
+              "under_odds": "-114"
             },
             "HRB": {
               "over_line": 75.5,
@@ -3500,23 +1925,23 @@
               "under_odds": "-115"
             }
           },
-          "l5": 74.5,
-          "l10": 74.5,
-          "l20": 74.5,
-          "szn": 74.5,
-          "venue_avg": 74.5,
-          "wo_star": 74.5,
+          "l5": 75.5,
+          "l10": 75.5,
+          "l20": 75.5,
+          "szn": 75.5,
+          "venue_avg": 75.5,
+          "wo_star": 75.5,
           "l10_logs": [
-            74,
-            74,
-            74,
-            74,
-            74,
-            74,
-            74,
-            74,
-            74,
-            74
+            76,
+            76,
+            76,
+            76,
+            76,
+            76,
+            76,
+            76,
+            76,
+            76
           ],
           "l10_labels": [
             "G1",
@@ -3625,11 +2050,11 @@
       "markets": {
         "LONG_REC": {
           "line": 11.5,
-          "odds": "-120",
+          "odds": "-125",
           "side": "OVER",
           "line_source": "BOOK",
           "best_over_line": 11.5,
-          "best_over_odds": "-120",
+          "best_over_odds": "-125",
           "best_over_book": "HRB",
           "best_under_line": 12.5,
           "best_under_odds": "-125",
@@ -3643,9 +2068,9 @@
             },
             "HRB": {
               "over_line": 11.5,
-              "over_odds": "-120",
+              "over_odds": "-125",
               "under_line": 11.5,
-              "under_odds": "-110"
+              "under_odds": "-105"
             }
           },
           "l5": 11.5,
@@ -3830,41 +2255,47 @@
       "injury_note": "Home \u2022 SoFi Stadium",
       "markets": {
         "PASS_YDS": {
-          "line": 213.5,
-          "odds": "-115",
+          "line": 204.5,
+          "odds": "-113",
           "side": "OVER",
           "line_source": "BOOK",
-          "best_over_line": 213.5,
-          "best_over_odds": "-115",
-          "best_over_book": "HRB",
-          "best_under_line": 213.5,
+          "best_over_line": 204.5,
+          "best_over_odds": "-113",
+          "best_over_book": "DK",
+          "best_under_line": 210.5,
           "best_under_odds": "-115",
           "best_under_book": "HRB",
           "books": {
+            "DK": {
+              "over_line": 204.5,
+              "over_odds": "-113",
+              "under_line": 204.5,
+              "under_odds": "-111"
+            },
             "HRB": {
-              "over_line": 213.5,
+              "over_line": 210.5,
               "over_odds": "-115",
-              "under_line": 213.5,
+              "under_line": 210.5,
               "under_odds": "-115"
             }
           },
-          "l5": 213.5,
-          "l10": 213.5,
-          "l20": 213.5,
-          "szn": 213.5,
-          "venue_avg": 213.5,
-          "wo_star": 213.5,
+          "l5": 204.5,
+          "l10": 204.5,
+          "l20": 204.5,
+          "szn": 204.5,
+          "venue_avg": 204.5,
+          "wo_star": 204.5,
           "l10_logs": [
-            214,
-            214,
-            214,
-            214,
-            214,
-            214,
-            214,
-            214,
-            214,
-            214
+            204,
+            204,
+            204,
+            204,
+            204,
+            204,
+            204,
+            204,
+            204,
+            204
           ],
           "l10_labels": [
             "G1",
@@ -3883,16 +2314,22 @@
         },
         "RUSH_YDS": {
           "line": 25.5,
-          "odds": "-115",
+          "odds": "-111",
           "side": "OVER",
           "line_source": "BOOK",
           "best_over_line": 25.5,
-          "best_over_odds": "-115",
-          "best_over_book": "HRB",
+          "best_over_odds": "-111",
+          "best_over_book": "DK",
           "best_under_line": 25.5,
-          "best_under_odds": "-115",
-          "best_under_book": "HRB",
+          "best_under_odds": "-113",
+          "best_under_book": "DK",
           "books": {
+            "DK": {
+              "over_line": 25.5,
+              "over_odds": "-111",
+              "under_line": 25.5,
+              "under_odds": "-113"
+            },
             "HRB": {
               "over_line": 25.5,
               "over_odds": "-115",
@@ -3965,18 +2402,256 @@
       "rush_share": 0.55,
       "injury_note": "Home \u2022 SoFi Stadium",
       "markets": {
-        "RUSH_YDS": {
-          "line": 61.5,
-          "odds": "-115",
+        "REC_YDS": {
+          "line": 6.5,
+          "odds": "-123",
           "side": "OVER",
           "line_source": "BOOK",
-          "best_over_line": 61.5,
-          "best_over_odds": "-115",
-          "best_over_book": "HRB",
-          "best_under_line": 61.5,
+          "best_over_line": 6.5,
+          "best_over_odds": "-123",
+          "best_over_book": "DK",
+          "best_under_line": 6.5,
+          "best_under_odds": "-102",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 6.5,
+              "over_odds": "-123",
+              "under_line": 6.5,
+              "under_odds": "-102"
+            },
+            "HRB": {
+              "over_line": 6.5,
+              "over_odds": "-120",
+              "under_line": 6.5,
+              "under_odds": "-110"
+            }
+          },
+          "l5": 6.5,
+          "l10": 6.5,
+          "l20": 6.5,
+          "szn": 6.5,
+          "venue_avg": 6.5,
+          "wo_star": 6.5,
+          "l10_logs": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
+        "REC": {
+          "line": 1.5,
+          "odds": "-108",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 1.5,
+          "best_over_odds": "-108",
+          "best_over_book": "DK",
+          "best_under_line": 1.5,
+          "best_under_odds": "-118",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 1.5,
+              "over_odds": "-108",
+              "under_line": 1.5,
+              "under_odds": "-118"
+            },
+            "HRB": {
+              "over_line": 1.5,
+              "over_odds": "-105",
+              "under_line": 1.5,
+              "under_odds": "-125"
+            }
+          },
+          "l5": 1.5,
+          "l10": 1.5,
+          "l20": 1.5,
+          "szn": 1.5,
+          "venue_avg": 1.5,
+          "wo_star": 1.5,
+          "l10_logs": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
+        "RUSH_ATT": {
+          "line": 15.5,
+          "odds": "-126",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 15.5,
+          "best_over_odds": "-126",
+          "best_over_book": "DK",
+          "best_under_line": 15.5,
+          "best_under_odds": "-101",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 15.5,
+              "over_odds": "-126",
+              "under_line": 15.5,
+              "under_odds": "-101"
+            },
+            "HRB": {
+              "over_line": 15.5,
+              "over_odds": "-125",
+              "under_line": 15.5,
+              "under_odds": "-105"
+            }
+          },
+          "l5": 15.5,
+          "l10": 15.5,
+          "l20": 15.5,
+          "szn": 15.5,
+          "venue_avg": 15.5,
+          "wo_star": 15.5,
+          "l10_logs": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
+        "RUSH_REC_YDS": {
+          "line": 71.5,
+          "odds": "-116",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 71.5,
+          "best_over_odds": "-116",
+          "best_over_book": "DK",
+          "best_under_line": 72.5,
           "best_under_odds": "-115",
           "best_under_book": "HRB",
           "books": {
+            "DK": {
+              "over_line": 71.5,
+              "over_odds": "-116",
+              "under_line": 71.5,
+              "under_odds": "-110"
+            },
+            "HRB": {
+              "over_line": 72.5,
+              "over_odds": "-115",
+              "under_line": 72.5,
+              "under_odds": "-115"
+            }
+          },
+          "l5": 71.5,
+          "l10": 71.5,
+          "l20": 71.5,
+          "szn": 71.5,
+          "venue_avg": 71.5,
+          "wo_star": 71.5,
+          "l10_logs": [
+            72,
+            72,
+            72,
+            72,
+            72,
+            72,
+            72,
+            72,
+            72,
+            72
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
+        "RUSH_YDS": {
+          "line": 61.5,
+          "odds": "-113",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 61.5,
+          "best_over_odds": "-113",
+          "best_over_book": "DK",
+          "best_under_line": 61.5,
+          "best_under_odds": "-111",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 61.5,
+              "over_odds": "-113",
+              "under_line": 61.5,
+              "under_odds": "-111"
+            },
             "HRB": {
               "over_line": 61.5,
               "over_odds": "-115",
@@ -4032,6 +2707,418 @@
       }
     },
     {
+      "id": "ladd_mcconkey_lac_2026_12_17",
+      "name": "Ladd McConkey",
+      "headshot_url": "https://a.espncdn.com/i/headshots/nfl/players/full/4612826.png",
+      "team": "LAC",
+      "opp": "SF",
+      "sport": "NFL",
+      "game_id": "SF_LAC_2026-12-17",
+      "date": "2026-12-17",
+      "date_label": "Thu, Dec 17",
+      "pos": "WR",
+      "venue": "Home",
+      "step0_trigger": "0A/0B Live Book Pool",
+      "snap_share": 0.72,
+      "target_share": 0.22,
+      "rush_share": 0.55,
+      "injury_note": "Home \u2022 SoFi Stadium",
+      "markets": {
+        "LONG_REC": {
+          "line": 21.5,
+          "odds": "-120",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 21.5,
+          "best_over_odds": "-120",
+          "best_over_book": "HRB",
+          "best_under_line": 22.5,
+          "best_under_odds": "-123",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 22.5,
+              "over_odds": "-105",
+              "under_line": 22.5,
+              "under_odds": "-123"
+            },
+            "HRB": {
+              "over_line": 21.5,
+              "over_odds": "-120",
+              "under_line": 21.5,
+              "under_odds": "-110"
+            }
+          },
+          "l5": 21.5,
+          "l10": 21.5,
+          "l20": 21.5,
+          "szn": 21.5,
+          "venue_avg": 21.5,
+          "wo_star": 21.5,
+          "l10_logs": [
+            22,
+            22,
+            22,
+            22,
+            22,
+            22,
+            22,
+            22,
+            22,
+            22
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
+        "REC_YDS": {
+          "line": 57.5,
+          "odds": "-111",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 57.5,
+          "best_over_odds": "-111",
+          "best_over_book": "DK",
+          "best_under_line": 58.5,
+          "best_under_odds": "-115",
+          "best_under_book": "HRB",
+          "books": {
+            "DK": {
+              "over_line": 57.5,
+              "over_odds": "-111",
+              "under_line": 57.5,
+              "under_odds": "-113"
+            },
+            "HRB": {
+              "over_line": 58.5,
+              "over_odds": "-115",
+              "under_line": 58.5,
+              "under_odds": "-115"
+            }
+          },
+          "l5": 57.5,
+          "l10": 57.5,
+          "l20": 57.5,
+          "szn": 57.5,
+          "venue_avg": 57.5,
+          "wo_star": 57.5,
+          "l10_logs": [
+            58,
+            58,
+            58,
+            58,
+            58,
+            58,
+            58,
+            58,
+            58,
+            58
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
+        "REC": {
+          "line": 4.5,
+          "odds": "-115",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 4.5,
+          "best_over_odds": "-115",
+          "best_over_book": "DK",
+          "best_under_line": 4.5,
+          "best_under_odds": "-111",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 4.5,
+              "over_odds": "-115",
+              "under_line": 4.5,
+              "under_odds": "-111"
+            },
+            "HRB": {
+              "over_line": 4.5,
+              "over_odds": "-110",
+              "under_line": 4.5,
+              "under_odds": "-120"
+            }
+          },
+          "l5": 4.5,
+          "l10": 4.5,
+          "l20": 4.5,
+          "szn": 4.5,
+          "venue_avg": 4.5,
+          "wo_star": 4.5,
+          "l10_logs": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        }
+      },
+      "halftime_1h": {
+        "SNAP_PCT": 0.0,
+        "RUSH_ATT": 0,
+        "RUSH_YDS": 0,
+        "REC": 0,
+        "REC_YDS": 0,
+        "PASS_YDS": 0,
+        "TD": 0,
+        "LONG_RUSH": 0,
+        "LONG_REC": 0,
+        "live_lines": {}
+      }
+    },
+    {
+      "id": "david_njoku_lac_2026_12_17",
+      "name": "David Njoku",
+      "headshot_url": "https://a.espncdn.com/i/headshots/nfl/players/full/3123076.png",
+      "team": "LAC",
+      "opp": "SF",
+      "sport": "NFL",
+      "game_id": "SF_LAC_2026-12-17",
+      "date": "2026-12-17",
+      "date_label": "Thu, Dec 17",
+      "pos": "TE",
+      "venue": "Home",
+      "step0_trigger": "0A/0B Live Book Pool",
+      "snap_share": 0.72,
+      "target_share": 0.22,
+      "rush_share": 0.55,
+      "injury_note": "Home \u2022 SoFi Stadium",
+      "markets": {
+        "LONG_REC": {
+          "line": 12.5,
+          "odds": "-115",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 12.5,
+          "best_over_odds": "-115",
+          "best_over_book": "DK",
+          "best_under_line": 12.5,
+          "best_under_odds": "-113",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 12.5,
+              "over_odds": "-115",
+              "under_line": 12.5,
+              "under_odds": "-113"
+            },
+            "HRB": {
+              "over_line": 12.5,
+              "over_odds": "-110",
+              "under_line": 12.5,
+              "under_odds": "-120"
+            }
+          },
+          "l5": 12.5,
+          "l10": 12.5,
+          "l20": 12.5,
+          "szn": 12.5,
+          "venue_avg": 12.5,
+          "wo_star": 12.5,
+          "l10_logs": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
+        "REC_YDS": {
+          "line": 22.5,
+          "odds": "-116",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 22.5,
+          "best_over_odds": "-116",
+          "best_over_book": "DK",
+          "best_under_line": 23.5,
+          "best_under_odds": "-115",
+          "best_under_book": "HRB",
+          "books": {
+            "DK": {
+              "over_line": 22.5,
+              "over_odds": "-116",
+              "under_line": 22.5,
+              "under_odds": "-108"
+            },
+            "HRB": {
+              "over_line": 23.5,
+              "over_odds": "-115",
+              "under_line": 23.5,
+              "under_odds": "-115"
+            }
+          },
+          "l5": 22.5,
+          "l10": 22.5,
+          "l20": 22.5,
+          "szn": 22.5,
+          "venue_avg": 22.5,
+          "wo_star": 22.5,
+          "l10_logs": [
+            22,
+            22,
+            22,
+            22,
+            22,
+            22,
+            22,
+            22,
+            22,
+            22
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
+        "REC": {
+          "line": 2.5,
+          "odds": "-124",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 2.5,
+          "best_over_odds": "-124",
+          "best_over_book": "DK",
+          "best_under_line": 2.5,
+          "best_under_odds": "-103",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 2.5,
+              "over_odds": "-124",
+              "under_line": 2.5,
+              "under_odds": "-103"
+            },
+            "HRB": {
+              "over_line": 2.5,
+              "over_odds": "-130",
+              "under_line": 2.5,
+              "under_odds": "+100"
+            }
+          },
+          "l5": 2.5,
+          "l10": 2.5,
+          "l20": 2.5,
+          "szn": 2.5,
+          "venue_avg": 2.5,
+          "wo_star": 2.5,
+          "l10_logs": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        }
+      },
+      "halftime_1h": {
+        "SNAP_PCT": 0.0,
+        "RUSH_ATT": 0,
+        "RUSH_YDS": 0,
+        "REC": 0,
+        "REC_YDS": 0,
+        "PASS_YDS": 0,
+        "TD": 0,
+        "LONG_RUSH": 0,
+        "LONG_REC": 0,
+        "live_lines": {}
+      }
+    },
+    {
       "id": "brock_purdy_sf_2026_12_17",
       "name": "Brock Purdy",
       "headshot_url": "https://a.espncdn.com/i/headshots/nfl/players/full/4361741.png",
@@ -4050,41 +3137,47 @@
       "injury_note": "Away \u2022 SoFi Stadium",
       "markets": {
         "PASS_YDS": {
-          "line": 259.5,
-          "odds": "-115",
+          "line": 255.5,
+          "odds": "-113",
           "side": "OVER",
           "line_source": "BOOK",
-          "best_over_line": 259.5,
-          "best_over_odds": "-115",
-          "best_over_book": "HRB",
-          "best_under_line": 259.5,
+          "best_over_line": 255.5,
+          "best_over_odds": "-113",
+          "best_over_book": "DK",
+          "best_under_line": 257.5,
           "best_under_odds": "-115",
           "best_under_book": "HRB",
           "books": {
+            "DK": {
+              "over_line": 255.5,
+              "over_odds": "-113",
+              "under_line": 255.5,
+              "under_odds": "-111"
+            },
             "HRB": {
-              "over_line": 259.5,
+              "over_line": 257.5,
               "over_odds": "-115",
-              "under_line": 259.5,
+              "under_line": 257.5,
               "under_odds": "-115"
             }
           },
-          "l5": 259.5,
-          "l10": 259.5,
-          "l20": 259.5,
-          "szn": 259.5,
-          "venue_avg": 259.5,
-          "wo_star": 259.5,
+          "l5": 255.5,
+          "l10": 255.5,
+          "l20": 255.5,
+          "szn": 255.5,
+          "venue_avg": 255.5,
+          "wo_star": 255.5,
           "l10_logs": [
-            260,
-            260,
-            260,
-            260,
-            260,
-            260,
-            260,
-            260,
-            260,
-            260
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256,
+            256
           ],
           "l10_labels": [
             "G1",
@@ -4102,41 +3195,47 @@
           "verdict_33": "LEAN"
         },
         "RUSH_YDS": {
-          "line": 20.5,
-          "odds": "-115",
+          "line": 18.5,
+          "odds": "-107",
           "side": "OVER",
           "line_source": "BOOK",
-          "best_over_line": 20.5,
-          "best_over_odds": "-115",
-          "best_over_book": "HRB",
-          "best_under_line": 20.5,
+          "best_over_line": 18.5,
+          "best_over_odds": "-107",
+          "best_over_book": "DK",
+          "best_under_line": 19.5,
           "best_under_odds": "-115",
           "best_under_book": "HRB",
           "books": {
+            "DK": {
+              "over_line": 18.5,
+              "over_odds": "-107",
+              "under_line": 18.5,
+              "under_odds": "-117"
+            },
             "HRB": {
-              "over_line": 20.5,
+              "over_line": 19.5,
               "over_odds": "-115",
-              "under_line": 20.5,
+              "under_line": 19.5,
               "under_odds": "-115"
             }
           },
-          "l5": 20.5,
-          "l10": 20.5,
-          "l20": 20.5,
-          "szn": 20.5,
-          "venue_avg": 20.5,
-          "wo_star": 20.5,
+          "l5": 18.5,
+          "l10": 18.5,
+          "l20": 18.5,
+          "szn": 18.5,
+          "venue_avg": 18.5,
+          "wo_star": 18.5,
           "l10_logs": [
-            20,
-            20,
-            20,
-            20,
-            20,
-            20,
-            20,
-            20,
-            20,
-            20
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18,
+            18
           ],
           "l10_labels": [
             "G1",
@@ -4185,18 +3284,76 @@
       "rush_share": 0.55,
       "injury_note": "Away \u2022 SoFi Stadium",
       "markets": {
+        "RUSH_ATT": {
+          "line": 7.5,
+          "odds": "-137",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 7.5,
+          "best_over_odds": "-137",
+          "best_over_book": "DK",
+          "best_under_line": 7.5,
+          "best_under_odds": "+108",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 7.5,
+              "over_odds": "-137",
+              "under_line": 7.5,
+              "under_odds": "+108"
+            }
+          },
+          "l5": 7.5,
+          "l10": 7.5,
+          "l20": 7.5,
+          "szn": 7.5,
+          "venue_avg": 7.5,
+          "wo_star": 7.5,
+          "l10_logs": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
         "RUSH_YDS": {
           "line": 31.5,
-          "odds": "-115",
+          "odds": "-111",
           "side": "OVER",
           "line_source": "BOOK",
           "best_over_line": 31.5,
-          "best_over_odds": "-115",
-          "best_over_book": "HRB",
+          "best_over_odds": "-111",
+          "best_over_book": "DK",
           "best_under_line": 31.5,
-          "best_under_odds": "-115",
-          "best_under_book": "HRB",
+          "best_under_odds": "-113",
+          "best_under_book": "DK",
           "books": {
+            "DK": {
+              "over_line": 31.5,
+              "over_odds": "-111",
+              "under_line": 31.5,
+              "under_odds": "-113"
+            },
             "HRB": {
               "over_line": 31.5,
               "over_odds": "-115",
@@ -4269,18 +3426,308 @@
       "rush_share": 0.55,
       "injury_note": "Away \u2022 SoFi Stadium",
       "markets": {
+        "LONG_REC": {
+          "line": 14.5,
+          "odds": "-113",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 14.5,
+          "best_over_odds": "-113",
+          "best_over_book": "DK",
+          "best_under_line": 14.5,
+          "best_under_odds": "-115",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 14.5,
+              "over_odds": "-113",
+              "under_line": 14.5,
+              "under_odds": "-115"
+            },
+            "HRB": {
+              "over_line": 14.5,
+              "over_odds": "-110",
+              "under_line": 14.5,
+              "under_odds": "-120"
+            }
+          },
+          "l5": 14.5,
+          "l10": 14.5,
+          "l20": 14.5,
+          "szn": 14.5,
+          "venue_avg": 14.5,
+          "wo_star": 14.5,
+          "l10_logs": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
+        "REC_YDS": {
+          "line": 33.5,
+          "odds": "-110",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 33.5,
+          "best_over_odds": "-110",
+          "best_over_book": "DK",
+          "best_under_line": 33.5,
+          "best_under_odds": "-114",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 33.5,
+              "over_odds": "-110",
+              "under_line": 33.5,
+              "under_odds": "-114"
+            },
+            "HRB": {
+              "over_line": 33.5,
+              "over_odds": "-115",
+              "under_line": 33.5,
+              "under_odds": "-115"
+            }
+          },
+          "l5": 33.5,
+          "l10": 33.5,
+          "l20": 33.5,
+          "szn": 33.5,
+          "venue_avg": 33.5,
+          "wo_star": 33.5,
+          "l10_logs": [
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34,
+            34
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
+        "REC": {
+          "line": 3.5,
+          "odds": "-146",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 3.5,
+          "best_over_odds": "-146",
+          "best_over_book": "DK",
+          "best_under_line": 3.5,
+          "best_under_odds": "+115",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 3.5,
+              "over_odds": "-146",
+              "under_line": 3.5,
+              "under_odds": "+115"
+            },
+            "HRB": {
+              "over_line": 3.5,
+              "over_odds": "-150",
+              "under_line": 3.5,
+              "under_odds": "+115"
+            }
+          },
+          "l5": 3.5,
+          "l10": 3.5,
+          "l20": 3.5,
+          "szn": 3.5,
+          "venue_avg": 3.5,
+          "wo_star": 3.5,
+          "l10_logs": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
+        "RUSH_ATT": {
+          "line": 14.5,
+          "odds": "-128",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 14.5,
+          "best_over_odds": "-128",
+          "best_over_book": "DK",
+          "best_under_line": 14.5,
+          "best_under_odds": "+101",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 14.5,
+              "over_odds": "-128",
+              "under_line": 14.5,
+              "under_odds": "+101"
+            }
+          },
+          "l5": 14.5,
+          "l10": 14.5,
+          "l20": 14.5,
+          "szn": 14.5,
+          "venue_avg": 14.5,
+          "wo_star": 14.5,
+          "l10_logs": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
+        "RUSH_REC_YDS": {
+          "line": 103.5,
+          "odds": "-113",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 103.5,
+          "best_over_odds": "-113",
+          "best_over_book": "DK",
+          "best_under_line": 103.5,
+          "best_under_odds": "-112",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 103.5,
+              "over_odds": "-113",
+              "under_line": 103.5,
+              "under_odds": "-112"
+            },
+            "HRB": {
+              "over_line": 103.5,
+              "over_odds": "-115",
+              "under_line": 103.5,
+              "under_odds": "-115"
+            }
+          },
+          "l5": 103.5,
+          "l10": 103.5,
+          "l20": 103.5,
+          "szn": 103.5,
+          "venue_avg": 103.5,
+          "wo_star": 103.5,
+          "l10_logs": [
+            104,
+            104,
+            104,
+            104,
+            104,
+            104,
+            104,
+            104,
+            104,
+            104
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
         "RUSH_YDS": {
           "line": 64.5,
-          "odds": "-115",
+          "odds": "-113",
           "side": "OVER",
           "line_source": "BOOK",
           "best_over_line": 64.5,
-          "best_over_odds": "-115",
-          "best_over_book": "HRB",
+          "best_over_odds": "-113",
+          "best_over_book": "DK",
           "best_under_line": 64.5,
-          "best_under_odds": "-115",
-          "best_under_book": "HRB",
+          "best_under_odds": "-111",
+          "best_under_book": "DK",
           "books": {
+            "DK": {
+              "over_line": 64.5,
+              "over_odds": "-113",
+              "under_line": 64.5,
+              "under_odds": "-111"
+            },
             "HRB": {
               "over_line": 64.5,
               "over_odds": "-115",
@@ -4305,6 +3752,212 @@
             64,
             64,
             64
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        }
+      },
+      "halftime_1h": {
+        "SNAP_PCT": 0.0,
+        "RUSH_ATT": 0,
+        "RUSH_YDS": 0,
+        "REC": 0,
+        "REC_YDS": 0,
+        "PASS_YDS": 0,
+        "TD": 0,
+        "LONG_RUSH": 0,
+        "LONG_REC": 0,
+        "live_lines": {}
+      }
+    },
+    {
+      "id": "keenan_allen_sf_2026_12_17",
+      "name": "Keenan Allen",
+      "headshot_url": "https://a.espncdn.com/i/headshots/nfl/players/full/15818.png",
+      "team": "SF",
+      "opp": "LAC",
+      "sport": "NFL",
+      "game_id": "SF_LAC_2026-12-17",
+      "date": "2026-12-17",
+      "date_label": "Thu, Dec 17",
+      "pos": "WR",
+      "venue": "Away",
+      "step0_trigger": "0A/0B Live Book Pool",
+      "snap_share": 0.72,
+      "target_share": 0.22,
+      "rush_share": 0.55,
+      "injury_note": "Away \u2022 SoFi Stadium",
+      "markets": {
+        "LONG_REC": {
+          "line": 15.5,
+          "odds": "-119",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 15.5,
+          "best_over_odds": "-119",
+          "best_over_book": "DK",
+          "best_under_line": 15.5,
+          "best_under_odds": "-108",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 15.5,
+              "over_odds": "-119",
+              "under_line": 15.5,
+              "under_odds": "-108"
+            },
+            "HRB": {
+              "over_line": 15.5,
+              "over_odds": "-110",
+              "under_line": 15.5,
+              "under_odds": "-120"
+            }
+          },
+          "l5": 15.5,
+          "l10": 15.5,
+          "l20": 15.5,
+          "szn": 15.5,
+          "venue_avg": 15.5,
+          "wo_star": 15.5,
+          "l10_logs": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
+        "REC_YDS": {
+          "line": 29.5,
+          "odds": "-114",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 29.5,
+          "best_over_odds": "-114",
+          "best_over_book": "DK",
+          "best_under_line": 29.5,
+          "best_under_odds": "-110",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 29.5,
+              "over_odds": "-114",
+              "under_line": 29.5,
+              "under_odds": "-110"
+            },
+            "HRB": {
+              "over_line": 29.5,
+              "over_odds": "-115",
+              "under_line": 29.5,
+              "under_odds": "-115"
+            }
+          },
+          "l5": 29.5,
+          "l10": 29.5,
+          "l20": 29.5,
+          "szn": 29.5,
+          "venue_avg": 29.5,
+          "wo_star": 29.5,
+          "l10_logs": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30,
+            30
+          ],
+          "l10_labels": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7",
+            "G8",
+            "G9",
+            "G10"
+          ],
+          "score_33": 65,
+          "verdict_33": "LEAN"
+        },
+        "REC": {
+          "line": 2.5,
+          "odds": "-164",
+          "side": "OVER",
+          "line_source": "BOOK",
+          "best_over_line": 2.5,
+          "best_over_odds": "-164",
+          "best_over_book": "DK",
+          "best_under_line": 2.5,
+          "best_under_odds": "+128",
+          "best_under_book": "DK",
+          "books": {
+            "DK": {
+              "over_line": 2.5,
+              "over_odds": "-164",
+              "under_line": 2.5,
+              "under_odds": "+128"
+            },
+            "HRB": {
+              "over_line": 2.5,
+              "over_odds": "-165",
+              "under_line": 2.5,
+              "under_odds": "+120"
+            }
+          },
+          "l5": 2.5,
+          "l10": 2.5,
+          "l20": 2.5,
+          "szn": 2.5,
+          "venue_avg": 2.5,
+          "wo_star": 2.5,
+          "l10_logs": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
           ],
           "l10_labels": [
             "G1",
