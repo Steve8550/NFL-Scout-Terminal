@@ -3,8 +3,7 @@
 NFL Scout Terminal v4.0 — Slate & Prop Feed Generator
 - Pulls upcoming NFL scoreboard games from ESPN (America/Chicago)
 - Automatically skips/prunes completed ("Final" / state == "post") games & their props
-- Seeds the 9 NFL prop markets (RUSH_YDS, REC_YDS, RUSH_ATT, REC, RUSH_REC_YDS,
-  PASS_YDS, TD, LONG_RUSH, LONG_REC) and syncs The Odds API NFL markets
+- Keeps only live sportsbook markets (DK + HRB) side-by-side in each market's `books` dict
 """
 
 import argparse
@@ -40,18 +39,6 @@ NFL_MARKETS = {
     "player_reception_longest": "LONG_REC",
 }
 
-ALL_NFL_MARKET_CODES = [
-    "RUSH_YDS",
-    "REC_YDS",
-    "RUSH_ATT",
-    "REC",
-    "RUSH_REC_YDS",
-    "PASS_YDS",
-    "TD",
-    "LONG_RUSH",
-    "LONG_REC",
-]
-
 DEFAULT_MARKET_LINES = {
     "RUSH_YDS": 64.5,
     "REC_YDS": 48.5,
@@ -62,14 +49,6 @@ DEFAULT_MARKET_LINES = {
     "TD": 0.5,
     "LONG_RUSH": 16.5,
     "LONG_REC": 22.5,
-}
-
-POSITION_DEFAULT_MARKETS = {
-    "QB": {"PASS_YDS", "RUSH_YDS", "RUSH_ATT", "TD"},
-    "RB": {"RUSH_YDS", "RUSH_ATT", "REC_YDS", "REC", "RUSH_REC_YDS", "TD", "LONG_RUSH"},
-    "FB": {"RUSH_YDS", "RUSH_ATT", "TD"},
-    "WR": {"REC_YDS", "REC", "TD", "LONG_REC"},
-    "TE": {"REC_YDS", "REC", "TD", "LONG_REC"},
 }
 
 SKILL_POSITIONS = {"QB", "RB", "FB", "WR", "TE"}
@@ -159,36 +138,66 @@ def fetch_team_roster(team_id: str, cache: dict) -> list:
         return []
 
 
-def build_default_markets(pos: str = "FLEX") -> dict:
-    allowed = POSITION_DEFAULT_MARKETS.get((pos or "FLEX").upper(), {"RUSH_YDS", "REC_YDS", "TD"})
-    out = {}
-    for code in ALL_NFL_MARKET_CODES:
-        if code not in allowed:
-            continue
-        line_val = DEFAULT_MARKET_LINES[code]
-        out[code] = {
-            "line": line_val,
-            "odds": "-110",
-            "side": "OVER",
-            "line_source": "MODEL_SEED",
-            "best_over_line": line_val,
-            "best_over_odds": "-110",
-            "best_over_book": "MODEL",
-            "best_under_line": line_val,
-            "best_under_odds": "-110",
-            "best_under_book": "MODEL",
-            "l5": line_val,
-            "l10": line_val,
-            "l20": line_val,
-            "szn": line_val,
-            "venue_avg": line_val,
-            "wo_star": line_val,
-            "l10_logs": [int(round(line_val))] * 10,
-            "l10_labels": [f"G{i}" for i in range(1, 11)],
-            "score_33": 65,
-            "verdict_33": "LEAN",
-        }
-    return out
+def _finalize_live_market(code: str, raw_entry: dict) -> dict:
+    """Builds a live book market with both DK and HRB preserved in `books`."""
+    books = raw_entry.get("books") or {}
+    dk = books.get("DK") or {}
+    hrb = books.get("HRB") or {}
+
+    over_candidates = []
+    for b_code, b_data in [("DK", dk), ("HRB", hrb)]:
+        if b_data.get("over_line") is not None:
+            over_candidates.append((b_code, float(b_data["over_line"]), b_data["over_line"], b_data.get("over_odds", "-110")))
+
+    under_candidates = []
+    for b_code, b_data in [("DK", dk), ("HRB", hrb)]:
+        if b_data.get("under_line") is not None:
+            under_candidates.append((b_code, float(b_data["under_line"]), b_data["under_line"], b_data.get("under_odds", "-110")))
+
+    # Lower over_line is more favorable for OVER; higher under_line is more favorable for UNDER
+    if over_candidates:
+        over_candidates.sort(key=lambda item: item[1])
+        best_over_book, _, best_over_line, best_over_odds = over_candidates[0]
+    else:
+        fallback_line = raw_entry.get("line", DEFAULT_MARKET_LINES.get(code, 0.5))
+        best_over_book = "DK" if "DK" in books else "HRB"
+        best_over_line = fallback_line
+        best_over_odds = "-110"
+
+    if under_candidates:
+        under_candidates.sort(key=lambda item: item[1], reverse=True)
+        best_under_book, _, best_under_line, best_under_odds = under_candidates[0]
+    else:
+        best_under_book = best_over_book
+        best_under_line = best_over_line
+        best_under_odds = "-110"
+
+    line_val = best_over_line
+    odds_val = best_over_odds
+
+    return {
+        "line": line_val,
+        "odds": odds_val,
+        "side": "OVER",
+        "line_source": "BOOK",
+        "best_over_line": best_over_line,
+        "best_over_odds": best_over_odds,
+        "best_over_book": best_over_book,
+        "best_under_line": best_under_line,
+        "best_under_odds": best_under_odds,
+        "best_under_book": best_under_book,
+        "books": books,
+        "l5": line_val,
+        "l10": line_val,
+        "l20": line_val,
+        "szn": line_val,
+        "venue_avg": line_val,
+        "wo_star": line_val,
+        "l10_logs": [int(round(float(line_val)))] * 10,
+        "l10_labels": [f"G{i}" for i in range(1, 11)],
+        "score_33": 65,
+        "verdict_33": "LEAN",
+    }
 
 
 def fetch_odds_api_nfl_props(
@@ -197,12 +206,12 @@ def fetch_odds_api_nfl_props(
     tz_name: str = "America/Chicago",
     max_events: int = 24,
 ) -> dict:
-    """Returns {(normalized_player_name, iso_date): {market_code: {...}}}."""
+    """Returns {(normalized_player_name, iso_date): {market_code: finalized_market_dict}}."""
     if not odds_key:
-        print("[WARN] ODDS_API_KEY not set; NFL markets will use MODEL_SEED defaults.")
+        print("[WARN] ODDS_API_KEY not set; no live NFL book props loaded.")
         return {}
     tz = ZoneInfo(tz_name)
-    props_map = {}
+    raw_map = {}
     try:
         ev_resp = requests.get(ODDS_API_NFL_EVENTS_URL, params={"apiKey": odds_key}, timeout=15)
         ev_resp.raise_for_status()
@@ -267,37 +276,38 @@ def fetch_odds_api_nfl_props(
                     p_name = (out.get("description") or "").strip()
                     if not p_name or side_lbl not in ("over", "under"):
                         continue
+                    pt = out.get("point")
+                    if pt is None:
+                        continue
                     norm_p = normalize_name(p_name)
-                    entry = props_map.setdefault((norm_p, iso_date), {})
-                    m_entry = entry.setdefault(code, {})
-                    pt = out.get("point", DEFAULT_MARKET_LINES.get(code, 0.5))
+                    entry = raw_map.setdefault((norm_p, iso_date), {})
+                    m_entry = entry.setdefault(code, {"books": {}})
+                    book_slot = m_entry["books"].setdefault(b_label, {})
                     price = int(out.get("price", -110))
                     odds_str = f"{price:+d}"
                     if side_lbl == "over":
-                        m_entry["best_over_line"] = pt
-                        m_entry["best_over_odds"] = odds_str
-                        m_entry["best_over_book"] = b_label
-                        m_entry["line"] = pt
-                        m_entry["odds"] = odds_str
-                        m_entry["line_source"] = "BOOK"
+                        book_slot["over_line"] = pt
+                        book_slot["over_odds"] = odds_str
                     else:
-                        m_entry["best_under_line"] = pt
-                        m_entry["best_under_odds"] = odds_str
-                        m_entry["best_under_book"] = b_label
+                        book_slot["under_line"] = pt
+                        book_slot["under_odds"] = odds_str
+
+    props_map = {}
+    for key_pair, market_dict in raw_map.items():
+        built = {}
+        for code, m_entry in market_dict.items():
+            if m_entry.get("books"):
+                built[code] = _finalize_live_market(code, m_entry)
+        if built:
+            props_map[key_pair] = built
 
     print(f"[INFO] Loaded live NFL book props for {len(props_map)} player-date entries.")
     return props_map
 
-def select_skill_players(
-    roster: list,
-    norm_date: str,
-    odds_lookup: dict,
-    players_per_team: int,
-    only_priced: bool,
-) -> list:
+
+def select_priced_players(roster: list, norm_date: str, odds_lookup: dict, players_per_team: int) -> list:
     pos_priority = {"QB": 0, "RB": 1, "WR": 2, "TE": 3, "FB": 4}
     priced = []
-    unpriced_by_pos = {"QB": [], "RB": [], "WR": [], "TE": [], "FB": [], "OTHER": []}
 
     for idx, ath in enumerate(roster):
         pos = (((ath.get("position") or {}).get("abbreviation")) or "").upper().strip()
@@ -306,40 +316,17 @@ def select_skill_players(
         p_name = ath.get("displayName") or ath.get("fullName") or ath.get("shortName")
         if not p_name:
             continue
-        has_book_props = bool(odds_lookup.get((normalize_name(p_name), norm_date)))
-        if has_book_props:
+        if odds_lookup.get((normalize_name(p_name), norm_date)):
             priced.append((pos_priority.get(pos, 9), idx, ath))
-            continue
-        if only_priced:
-            continue
-        if pos in unpriced_by_pos:
-            unpriced_by_pos[pos].append((idx, ath))
-        elif not pos:
-            unpriced_by_pos["OTHER"].append((idx, ath))
 
     priced.sort(key=lambda item: (item[0], item[1]))
-    chosen = [ath for _, _, ath in priced[:players_per_team]]
-
-    if len(chosen) < players_per_team and not only_priced:
-        fallback_pool = []
-        for pos_key, cap in [("QB", 1), ("RB", 2), ("WR", 2), ("TE", 1), ("FB", 1), ("OTHER", 1)]:
-            for _, ath in unpriced_by_pos[pos_key][:cap]:
-                fallback_pool.append((pos_priority.get(pos_key, 9), ath))
-        fallback_pool.sort(key=lambda item: item[0])
-        for _, ath in fallback_pool:
-            if len(chosen) >= players_per_team:
-                break
-            if ath not in chosen:
-                chosen.append(ath)
-
-    return chosen
+    return [ath for _, _, ath in priced[:players_per_team]]
 
 
 def generate_nfl_slate(
     days: int = 7,
     tz_name: str = "America/Chicago",
     players_per_team: int = 4,
-    only_priced: bool = False,
 ) -> dict:
     tz = ZoneInfo(tz_name)
     today_cst = datetime.now(tz).date()
@@ -432,12 +419,11 @@ def generate_nfl_slate(
                 if not roster:
                     continue
 
-                selected = select_skill_players(
+                selected = select_priced_players(
                     roster=roster,
                     norm_date=iso_date,
                     odds_lookup=odds_lookup,
                     players_per_team=players_per_team,
-                    only_priced=only_priced,
                 )
 
                 for ath in selected:
@@ -449,37 +435,12 @@ def generate_nfl_slate(
                         continue
                     seen_players.add(p_id)
 
-                    pos_abbr = ((ath.get("position") or {}).get("abbreviation")) or "FLEX"
-                    markets = build_default_markets(pos_abbr)
                     norm_p = normalize_name(p_name)
-                    book_overrides = odds_lookup.get((norm_p, iso_date), {})
-                    for code, vals in book_overrides.items():
-                        if code not in markets:
-                            base_line = vals.get("line", DEFAULT_MARKET_LINES.get(code, 0.5))
-                            markets[code] = {
-                                "line": base_line,
-                                "odds": vals.get("odds", "-110"),
-                                "side": "OVER",
-                                "line_source": "BOOK",
-                                "best_over_line": base_line,
-                                "best_over_odds": vals.get("odds", "-110"),
-                                "best_over_book": vals.get("best_over_book", "DK"),
-                                "best_under_line": base_line,
-                                "best_under_odds": vals.get("best_under_odds", "-110"),
-                                "best_under_book": vals.get("best_under_book", "DK"),
-                                "l5": base_line,
-                                "l10": base_line,
-                                "l20": base_line,
-                                "szn": base_line,
-                                "venue_avg": base_line,
-                                "wo_star": base_line,
-                                "l10_logs": [int(round(base_line))] * 10,
-                                "l10_labels": [f"G{i}" for i in range(1, 11)],
-                                "score_33": 65,
-                                "verdict_33": "LEAN",
-                            }
-                        markets[code].update(vals)
+                    markets = dict(odds_lookup.get((norm_p, iso_date)) or {})
+                    if not markets:
+                        continue
 
+                    pos_abbr = ((ath.get("position") or {}).get("abbreviation")) or "FLEX"
                     players_out.append({
                         "id": p_id,
                         "name": p_name,
@@ -492,7 +453,7 @@ def generate_nfl_slate(
                         "date_label": date_label,
                         "pos": pos_abbr,
                         "venue": venue_lbl,
-                        "step0_trigger": "0A/0B NFL Slate Pool",
+                        "step0_trigger": "0A/0B Live Book Pool",
                         "snap_share": 0.72,
                         "target_share": 0.22,
                         "rush_share": 0.55,
@@ -534,7 +495,6 @@ def main():
     parser.add_argument("--days", type=int, default=7)
     parser.add_argument("--tz", default="America/Chicago")
     parser.add_argument("--players-per-team", type=int, default=4)
-    parser.add_argument("--only-priced", action="store_true", help="Only include players with live Odds API props")
     parser.add_argument("--out", default="today_slate.json")
     args = parser.parse_args()
 
@@ -542,7 +502,6 @@ def main():
         days=args.days,
         tz_name=args.tz,
         players_per_team=args.players_per_team,
-        only_priced=args.only_priced,
     )
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(slate, f, indent=2)
