@@ -199,7 +199,76 @@ def _finalize_live_market(code: str, raw_entry: dict) -> dict:
         "verdict_33": "LEAN",
     }
 
+def fetch_nfl_athlete_gamelog(athlete_id: str, cache: dict) -> list[dict]:
+    if not athlete_id:
+        return []
+    if athlete_id in cache:
+        return cache[athlete_id]
+    url = (
+        f"https://site.web.api.espn.com/apis/common/v3/sports/"
+        f"football/nfl/athletes/{athlete_id}/gamelog"
+    )
+    try:
+        resp = requests.get(url, headers=HTTP_HEADERS, timeout=15)
+        resp.raise_for_status()
+        data = resp.json() or {}
+    except Exception:
+        cache[athlete_id] = []
+        return []
 
+    names = [str(n).strip().lower() for n in (data.get("names") or [])]
+    events = data.get("events") or {}
+    rows = []
+
+    for season_block in data.get("seasonTypes") or []:
+        for cat in season_block.get("categories") or []:
+            for ev in cat.get("events") or []:
+                eid = str(ev.get("eventId") or "")
+                meta = events.get(eid) or {}
+                stats = ev.get("stats") or []
+                stat_map = {names[i]: stats[i] for i in range(min(len(names), len(stats)))}
+                opp_abbr = slug_abbr((meta.get("opponent") or {}).get("abbreviation"), "")
+                at_vs = "@" if meta.get("atVs") == "@" else "vs"
+                iso_day = str(meta.get("gameDate") or "")[:10]
+                mm_dd = iso_day[5:] if len(iso_day) == 10 else ""
+                rows.append({
+                    "date": mm_dd,
+                    "opp": f"{at_vs} {opp_abbr}".strip() if opp_abbr else "",
+                    "stats": stat_map,
+                })
+
+    cache[athlete_id] = rows
+    return rows
+
+
+def _parse_stat_num(val):
+    if val is None:
+        return None
+    txt = str(val).replace(",", "").strip()
+    if txt in ("", "--", "-"):
+        return None
+    try:
+        return float(txt)
+    except ValueError:
+        return None
+
+
+def _market_stat_value(stat_map: dict, code: str):
+    keys_by_market = {
+        "PASS_YDS": ("passingyards", "pass_yds", "yds"),
+        "RUSH_YDS": ("rushingyards", "rush_yds", "yds"),
+        "RUSH_ATT": ("rushingattempts", "rush_att", "att"),
+        "REC": ("receptions", "rec"),
+        "REC_YDS": ("receivingyards", "rec_yds", "yds"),
+        "LONG_RUSH": ("longrushing", "long_rush", "lng"),
+        "LONG_REC": ("longreceiving", "long_rec", "lng"),
+    }
+    for k in keys_by_market.get(code, ()):
+        if k in stat_map:
+            num = _parse_stat_num(stat_map[k])
+            if num is not None:
+                return num
+    return None
 def fetch_odds_api_nfl_props(
     odds_key: str,
     allowed_dates: set,
@@ -334,6 +403,7 @@ def generate_nfl_slate(
     odds_key = os.getenv("ODDS_API_KEY", "").strip()
     odds_lookup = fetch_odds_api_nfl_props(odds_key, allowed_dates=allowed_dates, tz_name=tz_name)
     roster_cache = {}
+    gamelog_cache = {}
 
     games_out = []
     players_out = []
@@ -439,7 +509,50 @@ def generate_nfl_slate(
                     markets = dict(odds_lookup.get((norm_p, iso_date)) or {})
                     if not markets:
                         continue
+                    athlete_id = str(ath.get("id") or "").strip()
+                    if not athlete_id:
+                        m = re.search(r"/players/full/(\d+)\.png", ((ath.get("headshot") or {}).get("href")) or "")
+                        if m:
+                            athlete_id = m.group(1)
 
+                    gamelog_rows = fetch_nfl_athlete_gamelog(athlete_id, gamelog_cache)
+                    if gamelog_rows:
+                        for code, m_obj in markets.items():
+                            vals, labels, opps = [], [], []
+                            for row in gamelog_rows:
+                                val = _market_stat_value(row.get("stats") or {}, code)
+                                if val is not None:
+                                    vals.append(round(val, 1) if val % 1 else int(val))
+                                    labels.append(row.get("date") or "")
+                                    opps.append(row.get("opp") or "")
+                            if not vals:
+                                continue
+
+                            m_obj["szn_logs"] = vals
+                            m_obj["szn_labels"] = labels
+                            m_obj["szn_opponents"] = opps
+
+                            m_obj["l20_logs"] = vals[-20:]
+                            m_obj["l20_labels"] = labels[-20:]
+                            m_obj["l20_opponents"] = opps[-20:]
+
+                            m_obj["l10_logs"] = vals[-10:]
+                            m_obj["l10_labels"] = labels[-10:]
+                            m_obj["l10_opponents"] = opps[-10:]
+
+                            l5_vals = vals[-5:]
+                            m_obj["l5"] = round(sum(l5_vals) / len(l5_vals), 1)
+                            m_obj["l10"] = round(sum(m_obj["l10_logs"]) / len(m_obj["l10_logs"]), 1)
+                            m_obj["l20"] = round(sum(m_obj["l20_logs"]) / len(m_obj["l20_logs"]), 1)
+                            m_obj["szn"] = round(sum(vals) / len(vals), 1)
+
+                            opp_clean = slug_abbr(opp_abbr, "")
+                            h2h_vals = [
+                                v for v, o in zip(vals, opps)
+                                if opp_clean and opp_clean in slug_abbr(o, "")
+                            ]
+                            if h2h_vals:
+                                m_obj["h2h"] = round(sum(h2h_vals) / len(h2h_vals), 1)
                     pos_abbr = ((ath.get("position") or {}).get("abbreviation")) or "FLEX"
                     players_out.append({
                         "id": p_id,
